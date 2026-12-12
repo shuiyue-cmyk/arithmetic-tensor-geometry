@@ -1,0 +1,11 @@
+name = "lean-crossing-network-rigidity"
+version = "0.1.0"
+defaultTargets = ["Rigidity"]
+
+[[lean_lib]]
+name = "Rigidity"
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "v4.36.0"

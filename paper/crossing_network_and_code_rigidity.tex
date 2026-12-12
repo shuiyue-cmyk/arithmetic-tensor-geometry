@@ -1,0 +1,185 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[a4paper,margin=22mm]{geometry}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{xcolor}
+\usepackage{hyperref}
+
+\definecolor{primary}{RGB}{24,62,115}
+\hypersetup{
+  colorlinks=true,
+  linkcolor=primary,
+  citecolor=primary,
+  urlcolor=primary
+}
+
+\setlength{\parskip}{6pt plus 2pt minus 1pt}
+\setlength{\parindent}{0pt}
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\cP}{\mathcal{P}}
+\newcommand{\cB}{\mathcal{B}}
+\newcommand{\cF}{\mathcal{F}}
+\newcommand{\cH}{\mathcal{H}}
+\newcommand{\sfh}{\mathsf{h}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\Aut}{\operatorname{Aut}}
+\newcommand{\conv}{\operatorname{conv}}
+\newcommand{\GL}{\operatorname{GL}}
+\newcommand{\SWAP}{\mathrm{SWAP}}
+\newcommand{\CNOT}{\mathrm{CNOT}}
+\newcommand{\CCZ}{\mathrm{CCZ}}
+\newcommand{\CSWAP}{\mathrm{CSWAP}}
+\newcommand{\sr}{\operatorname{sr}}
+\newcommand{\bsr}{\underline{\operatorname{sr}}}
+\newcommand{\asr}{\widetilde{\operatorname{sr}}}
+\newcommand{\aR}{\widetilde{R}}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\ket}[1]{\lvert #1 \rangle}
+\newcommand{\bra}[1]{\langle #1 \rvert}
+\newcommand{\ketbra}[2]{\lvert #1 \rangle\langle #2 \rvert}
+\newcommand{\abs}[1]{\lvert #1 \rvert}
+\newcommand{\norm}[1]{\lVert #1 \rVert}
+
+\title{\textbf{Two-Error and \texorpdfstring{$\ell_2$}{l2}-Correlation Rigidity for Crossing Tensor Networks,\\Abelian Group Codes, and Perturbed Slice Rank}}
+\author{Research Note}
+\date{December 13, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Using the two-error bound, correlation bound, and abelian-code Gaussian cut formula of \emph{Arithmetic tensor geometry}~\cite{ATG26}, we prove quantitative rigidity theorems in regimes where bipartite flattenings, Strassen's asymptotic tensor rank, orthogonal projections, and characteristic-$2$ specialization do not apply. First, we establish exponential superposition-rank lower bounds against arbitrary linear combinations $Z = \sum_{i=1}^r T_i$ of bounded-geometry tensor networks and finite abelian subgroup code tensors $T_{C_i}$, yielding $r \ge \gamma^2 d^{\Omega(k/\sqrt{\ln k})}$ for antipodal cross-polytope wires against derangement matchings and $r \ge d^{\sqrt{2}-1}$ on the unit square even though $r=2$ summands already match all bipartite cut ranks and Strassen's asymptotic tensor rank. Second, we transfer the norm-error and correlation bounds of~\cite{ATG26} via Pontryagin duality to arbitrary products of single-parity-check abelian codes. Third, we prove a simultaneous two-error rigidity bound for complex border slice rank $\bsr_{\C}(Z)$ when $D_3(d) = Z + L + G$ suffers both a Frobenius-norm error $L$ and a $2^Q$-divisible integer error $G$ simultaneously.
+\end{abstract}
+
+\section{Introduction and Preliminaries}
+
+Throughout, $\log$ denotes $\log_2$ and $\sfh$ denotes binary Shannon entropy. For a finite nonempty set $S \subset \R^k$, its normalized Gaussian mean width is $\Delta(S) = \sqrt{2\pi}\,\E_{g \sim N(0,I_k)}\max_{v\in S}\langle g, v\rangle$. For a product of shared labels $Y = \bigotimes_{\nu=1}^h D_{P_\nu}(q_\nu)$ on $S$ ($D_P(q) = \sum_{j=1}^q \bigotimes_{x\in P} e_j$), its geometric value is $w(Y) = \sum_{\nu=1}^h \Delta(P_\nu)\log q_\nu$, and its geometric excess is
+\begin{equation}
+\label{eq:excess}
+\chi(Y) := \min_{o \in \R^k} \sum_{\nu=1}^h (\log q_\nu) \sum_{x \in P_\nu} \norm{x - o}_2 - w(Y).
+\end{equation}
+For $F \in \{\R, \C\}$, an ordinary $k$-flat spectral functional $H$ on $\R^k$ over $F$ satisfies $H(T) = \Delta(S)\log \varphi_S(T)$ for a Strassen spectral point $\varphi_S$, is additive on tensor products and restriction-monotone, evaluates $H(D_P(q)) = \Delta(P)\log q$, and obeys the sum rule~\cite[(16.2)]{ATG26}:
+\begin{equation}
+\label{eq:sumrule}
+H\!\left(\sum_{j=1}^m V_j\right) \le \Delta(S)\log\!\left(\sum_{j=1}^m 2^{H(V_j)/\Delta(S)}\right) \le \max_{1 \le j \le m} H(V_j) + \Delta(S)\log m.
+\end{equation}
+Write $\cP_k(T) = \sup_H H(T)$ over all ordinary $k$-flat spectral functionals over $F$. By Theorem~5.8 of~\cite{ATG26}, modular spectral $k$-flats exist for every $k \ge 1$, making the following theorems unconditional.
+
+\begin{theorem}[{\cite[Theorems~5.8, 8.1, 8.3, Corollary~8.4, and Theorem~A.1]{ATG26}}]
+\label{thm:atg}
+Fix $F \in \{\R, \C\}$ and $k \ge 1$, and let $Y = \bigotimes_{\nu=1}^h D_{P_\nu}(q_\nu)$ be placed on $S \subset \R^k$ with value $w = w(Y)$.
+\begin{enumerate}
+\item \emph{(Two-error bound.)} For even $D \ge 2$ and integers $B \ge 0, Q \ge 1$, if $Y = Z + L + G$ with $Z \in D^{-B}\Z$, $G \in D^Q\Z$, $\epsilon = \norm{L}_F/\norm{Y}_F$, $\alpha = \log(1+3\epsilon)$, $\beta = B/(B+Q)$, and $\theta = 1 - \alpha - \beta > 0$, then
+\[
+\theta\big(w - \cP_k(Z)\big) \le \alpha K_L + \beta K_G + \Delta(S)\,\sfh(\theta, \alpha, \beta), \qquad K_A = \max\{0, \cP_k(A) - w\} \le \chi(Y).
+\]
+In particular, $\cP_k(Z) \ge w$ for every integer tensor $Z \equiv Y \pmod 2$. With $G = 0$, the same bound holds for arbitrary $Z, L$ over $F$ with $\beta = 0$ and $\theta = 1 - \alpha > 0$.
+\item \emph{(Correlation bound.)} For every tensor $X$ over $F$ of the same format as $Y$ with Frobenius cosine $\gamma = \abs{\langle X, Y\rangle}/(\norm{X}_F\norm{Y}_F) > 0$,
+\[
+\cP_k(X) + \Delta(S)\log(\gamma^{-2}) \ge w(Y).
+\]
+\item \emph{(Gaussian cut formula for abelian codes.)} For any subgroup (or affine coset) $C \le \prod_{j\in J} A_j$ of finite abelian groups, $T_C = \sum_{c\in C}\bigotimes_{j\in J} e_{c_j}$, and any placement $x : J \to \R^k$, every ordinary $k$-flat spectral functional $H$ gives
+\[
+H(T_C; x) = H_C(x) := \frac{\sqrt{2\pi}}{2}\,\E_{g \sim N(0,I_k)} \int_{\R} \log r_{T_C}\big(\{j \in J : g\cdot x_j > t\}\big)\,dt,
+\]
+where $r_{T_C}(U) = \abs{\pi_U C}\abs{\pi_{J\setminus U} C}/\abs{C}$~\cite{FT04}.
+\end{enumerate}
+\end{theorem}
+
+\section{Crossing-Wire Rigidity Against Heterogeneous Networks and Abelian Codes}
+
+\begin{theorem}[Superposition rigidity against bounded-geometry networks and abelian codes]
+\label{thm:code-rigidity}
+Let $Y = \bigotimes_{\nu=1}^h D_{P_\nu}(q_\nu)$ be placed on $S = \{x_j : j \in J\} \subset \R^k$ with $\Delta(S) > 0$, and let $Z = \sum_{i=1}^r T_i$ over $F \in \{\R, \C\}$ have the same format as $Y$, with $W := \max_{1 \le i \le r} \cP_k(T_i)$.
+\begin{enumerate}
+\item \emph{(Correlation rigidity.)} If $\gamma = \abs{\langle Z, Y\rangle}/(\norm{Z}_F \norm{Y}_F) > 0$, then
+\[
+r \ge \gamma^2 \, 2^{\frac{w(Y) - W}{\Delta(S)}}.
+\]
+\item \emph{(Zero-excess mod-$2$ and two-error rigidity.)} If $Z \in \Z$ satisfies $Z \equiv Y \pmod 2$, then $r \ge 2^{(w(Y) - W)/\Delta(S)}$. More generally, if $\chi(Y) = 0$ and $Y = Z + L + G$ satisfies Theorem~\ref{thm:atg}(1) with $\theta = 1 - \alpha - \beta > 0$, then
+\[
+r \ge 2^{\frac{w(Y) - W}{\Delta(S)} - \frac{\sfh(\theta,\alpha,\beta)}{\theta}}.
+\]
+\item \emph{(Heterogeneous abelian group codes.)} If each $T_i = \lambda_i L_i(T_{C_i})$ is a local linear image (restriction) of a finite abelian subgroup code tensor $T_{C_i}$ ($C_i \le \prod_{j\in J} A_j$), then parts~(1) and~(2) hold with $W = \max_{1 \le i \le r} H_{C_i}(x)$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+By~\eqref{eq:sumrule}, $\cP_k(Z) \le W + \Delta(S)\log r$. Substituting into Theorem~\ref{thm:atg}(2) yields~(1). For~(2), $Z \equiv Y \pmod 2$ gives $\cP_k(Z) \ge w(Y)$, while $\chi(Y) = 0$ forces $K_L = K_G = 0$ in Theorem~\ref{thm:atg}(1), yielding $\theta(w(Y) - W - \Delta(S)\log r) \le \Delta(S)\sfh(\theta,\alpha,\beta)$. For~(3), restriction monotonicity and Theorem~\ref{thm:atg}(3) give $\cP_k(T_i) \le H_{C_i}(x)$ for every $i$.
+\end{proof}
+
+\begin{corollary}[Antipodal cross-polytope wires vs.\ derangement matchings]
+\label{cor:cross}
+For $k \ge 2$, let $S_k = \{\pm e_1, \dots, \pm e_k\} \subset \R^k$ with $\Delta_k := \Delta(S_k) = \sqrt{2\pi}\,\E[\max_{1\le j\le k}\abs{g_j}] = \Theta(\sqrt{\ln k})$, and $Y_k(d) = \bigotimes_{j=1}^k D_{\{-e_j, +e_j\}}(d)$ ($w(Y_k) = 2k\log d$, $\chi(Y_k) = 0$ at $o = 0$). Let $Z = \sum_{i=1}^r T_i$ where each $T_i$ is a local linear image of a derangement matching $\bigotimes_{j=1}^k D_{\{-e_j, +e_{\sigma_i(j)}\}}(d)$ ($\sigma_i(j) \neq j$, so every wire has length $\sqrt{2}$ and $\cP_k(T_i) \le \sqrt{2}\,k\log d$).
+\begin{enumerate}
+\item Under correlation $\gamma > 0$ with $Y_k(d)$, $r \ge \gamma^2 d^{(2-\sqrt{2})k/\Delta_k} = \gamma^2 d^{\Omega(k/\sqrt{\ln k})}$.
+\item On the unit square $S = \{(0,0),(1,0),(1,1),(0,1)\}$ ($k=2$, $\Delta(S) = 2$, $Y_2(d) = D_{\{1,3\}}(d)\otimes D_{\{2,4\}}(d)$, $\chi(Y_2) = 0$) against any superposition of $\{1,2\}\mid\{3,4\}$- or $\{1,4\}\mid\{2,3\}$-separable tensors of bond capacity $\le d$ ($W = 2\log d$), $r \ge \gamma^2 d^{\sqrt{2}-1}$ under correlation $\gamma$, and $r \ge d^{\sqrt{2}-1}$ for every integer tensor $Z \equiv Y_2(d) \pmod 2$.
+\end{enumerate}
+\end{corollary}
+
+In Corollary~\ref{cor:cross}(2), the sum of $r=2$ separable tensors $D_{\{1,2\}}(d)\otimes D_{\{3,4\}}(d) + D_{\{1,4\}}(d)\otimes D_{\{2,3\}}(d)$ already matches or exceeds the flattening rank of $Y_2(d)$ across every bipartition, and each single summand has Strassen asymptotic tensor rank $d^2 = \aR(Y_2(d))$. Moreover, the orthogonal projections onto $\{1,2\}\mid\{3,4\}$-separable and $\{1,4\}\mid\{2,3\}$-separable subspaces do not commute, preventing elementary Cauchy--Schwarz projection bounds.
+
+\section{Pontryagin Duality Transfer to Single-Parity-Check Abelian Codes}
+
+\begin{theorem}[Duality transfer for parity-check abelian codes]
+Over $F = \C$, let $C = \prod_{\nu=1}^h C_\nu \le \prod_{j\in J} A_j$ where each factor $C_\nu$ on $P_\nu \subseteq J$ is either a repetition code $\{(a,\dots,a) : a \in \Z/q_\nu\Z\}$ or a single-parity-check code $\{a \in (\Z/q_\nu\Z)^{P_\nu} : \sum_{j \in P_\nu} a_j = 0\}$. Then Theorem~\ref{thm:atg}(1) (with $G = 0$) and Theorem~\ref{thm:atg}(2) hold verbatim with target $T_C$ and geometric value $w(T_C) = H_C(x) = \sum_{\nu=1}^h \Delta(P_\nu)\log q_\nu$.
+\end{theorem}
+
+\begin{proof}
+Apply the local quantum Fourier transform $\cF = \bigotimes_{\nu : C_\nu \text{ parity-check}} \bigotimes_{j\in P_\nu} \cF_{\Z/q_\nu\Z}$ on the parity-check factors and the identity on the repetition factors. By Pontryagin duality on finite abelian groups, $\cF_{\Z/q\Z}^{\otimes P_\nu}(T_{C_\nu}) = q^{\abs{P_\nu}/2 - 1} D_{P_\nu}(q)$, so $\cF(T_C)$ is a nonzero scalar multiple of $Y = \bigotimes_{\nu=1}^h D_{P_\nu}(q_\nu)$. Because $\cF$ is a local unitary operator, it preserves Frobenius norms, inner products (hence $\epsilon$ and $\gamma$), and every ordinary $k$-flat spectral functional over $\C$, transferring Theorem~\ref{thm:atg}(1) ($G=0$) and Theorem~\ref{thm:atg}(2) directly from $(\cF(X), Y)$ to $(X, T_C)$.
+\end{proof}
+
+\section{Simultaneous Two-Error Rigidity for Border Slice Rank}
+
+For $X \in \C^{d\times d\times d}$, let $\sr_{\C}(X)$ denote its slice rank~\cite{Tao16} and $\bsr_{\C}(X)$ its border slice rank. When $D_3(d) = \sum_{i=1}^d e_i^{\otimes 3}$ is perturbed \emph{purely} in Frobenius correlation ($G = 0$), commuting orthogonal projections onto the three slice subspaces directly yield the sharper elementary bound $\sr_{\C}(X) \ge \gamma^2 d$; similarly, for a \emph{pure} modulo-$2$ integer perturbation ($L = 0$), specialization modulo $2$ via a discrete valuation ring yields $\sr_{\C}(Z) = d$. However, when \emph{both} an arbitrary $2^Q$-divisible integer perturbation $G$ and a non-integral Frobenius-norm perturbation $L$ are present simultaneously, neither projection nor specialization applies, and Theorem~\ref{thm:atg}(1) yields a quantitative lower bound on $\bsr_{\C}(Z)$.
+
+\begin{theorem}[Simultaneous two-error rigidity for border slice rank]
+\label{thm:sr-two-error}
+Suppose $D_3(d) = Z + L + G$ in $\C^{d\times d\times d}$ with $Z \in 2^{-B}\Z$, $G \in 2^Q\Z$ ($B \ge 0, Q \ge 1$), $\epsilon = \norm{L}_F/\sqrt{d}$, $\alpha = \log(1+3\epsilon)$, $\beta = B/(B+Q)$, and $\theta = 1 - \alpha - \beta > 0$. Then
+\[
+\log \bsr_{\C}(Z) \ge \frac{1}{2}\log d - \frac{1}{2}\log 3 - \frac{\frac{1}{2}(\alpha+\beta)\log d + \frac{3}{2}\sfh(\theta,\alpha,\beta)}{\theta}.
+\]
+\end{theorem}
+
+\begin{proof}
+Place the three modes on the vertices $S = \{x, y, z\}$ of a unit equilateral triangle in $\R^2$ ($\Delta(S) = 3/2$, $w(D_3(d)) = \frac{3}{2}\log d$). First, for any $X \in \C^{d\times d\times d}$ with $\sr_{\C}(X) = r$, decompose $X = X_x + X_y + X_z$ where $X_x, X_y, X_z$ have flattening ranks $\le r_x, r_y, r_z$ in modes $x, y, z$ ($r_x + r_y + r_z = r$). Sending the $x$- and $y$-indices of $X_x$ to $z$ along unit wires gives $H(X_x) \le \log d + \log r_x$ for every ordinary planar spectral functional $H$, and symmetrically for $X_y, X_z$. By~\eqref{eq:sumrule} with $\Delta = 3/2$ and H\"older's inequality ($p = 3/2, q = 3$),
+\[
+2^{\frac{2}{3}H(X)} \le d^{2/3}\big(r_x^{2/3} + r_y^{2/3} + r_z^{2/3}\big) \le 3^{1/3}(dr)^{2/3} \implies H(X) \le \log d + \log r + \frac{1}{2}\log 3.
+\]
+By degeneration monotonicity of spectral points over $\C$~\cite[Section~16.1]{ATG26} (cf.~\cite{Str87,VC17}), $\cP_2(Z) \le \log d + \log\bsr_{\C}(Z) + \frac{1}{2}\log 3$. Meanwhile, taking $o = x$ in~\eqref{eq:excess} gives $\chi(D_3(d)) \le 2\log d - \frac{3}{2}\log d = \frac{1}{2}\log d$, so $K_L, K_G \le \frac{1}{2}\log d$. Substituting into Theorem~\ref{thm:atg}(1) yields
+\[
+\frac{3}{2}\log d - \Big(\log d + \log\bsr_{\C}(Z) + \frac{1}{2}\log 3\Big) \le \frac{\frac{1}{2}(\alpha+\beta)\log d + \frac{3}{2}\sfh(\theta,\alpha,\beta)}{\theta},
+\]
+which rearranges to the stated bound.
+\end{proof}
+
+\begin{thebibliography}{9}
+\bibitem{ATG26} OpenAI, \emph{Arithmetic tensor geometry}, Preprint, December 9, 2026 (\texttt{github.com/openai/math}).
+\bibitem{FT04} G.~D.~Forney, Jr. and M.~D.~Trott, \emph{The dynamics of group codes: dual abelian group codes and systems}, IEEE Trans.~Inform.~Theory \textbf{50} (2004), 2935--2965.
+\bibitem{Str87} V.~Strassen, \emph{Relative bilinear complexity and matrix multiplication}, J.~Reine Angew.~Math. \textbf{375/376} (1987), 406--443.
+\bibitem{Tao16} T.~Tao, \emph{A symmetric formulation of the Croot--Lev--Pach--Ellenberg--Gijswijt capset bound}, Blog post, May 18, 2016.
+\bibitem{VC17} P.~Vrana and M.~Christandl, \emph{Entanglement distillation from Greenberger--Horne--Zeilinger shares}, Commun.~Math.~Phys. \textbf{352} (2017), 621--627.
+\end{thebibliography}
+
+\end{document}
