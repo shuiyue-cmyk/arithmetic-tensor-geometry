@@ -1,0 +1,20 @@
+name = "ArithmeticTensorGeometry"
+version = "0.1.0"
+defaultTargets = ["Stabilizer", "Rigidity", "Catalysis", "Sectors"]
+
+[[lean_lib]]
+name = "Stabilizer"
+
+[[lean_lib]]
+name = "Rigidity"
+
+[[lean_lib]]
+name = "Catalysis"
+
+[[lean_lib]]
+name = "Sectors"
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "v4.36.0"

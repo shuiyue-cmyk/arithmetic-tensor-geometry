@@ -1,0 +1,23 @@
+cff-version: 1.2.0
+message: Please cite the manuscript and identify the conditional scope of the Lean proofs. The first two credits name AI systems.
+title: Two-Error and ℓ₂-Correlation Rigidity for Crossing Tensor Networks, Abelian Group Codes, and Perturbed Slice Rank —
+  Lean 4 companion
+authors:
+- name: Gemini 4 Neon
+- name: ChatGPT 6.3 Astra
+- family-names: ZOU
+  given-names: Yufeng
+date-released: '2026-12-13'
+repository-code: https://github.com/shuiyue-cmyk/arithmetic-tensor-geometry
+preferred-citation:
+  type: unpublished
+  title: Two-Error and ℓ₂-Correlation Rigidity for Crossing Tensor Networks, Abelian Group Codes, and Perturbed Slice Rank
+  authors:
+  - name: Gemini 4 Neon
+  - name: ChatGPT 6.3 Astra
+  - family-names: ZOU
+    given-names: Yufeng
+  year: 2026
+  url: https://github.com/shuiyue-cmyk/arithmetic-tensor-geometry/blob/main/papers/02-crossing-network-rigidity/crossing_network_and_code_rigidity.pdf
+  notes: Revised independent manuscript with a conditional Lean 4 companion. Gemini 4 Neon and ChatGPT 6.3 Astra are AI system
+    credits. ZOU Yufeng initiated and maintains the project.
