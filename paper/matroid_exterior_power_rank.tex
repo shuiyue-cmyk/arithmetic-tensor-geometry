@@ -1,22 +1,51 @@
 \documentclass[11pt,a4paper]{article}
 
-\usepackage[a4paper,margin=22mm]{geometry}
+\usepackage[a4paper,left=24mm,right=24mm,top=24mm,bottom=24mm]{geometry}
 \usepackage{lmodern}
 \usepackage{microtype}
 \usepackage{amsmath,amssymb,amsthm,mathtools}
 \usepackage{xcolor}
 \usepackage{hyperref}
 
-\definecolor{primary}{RGB}{24,62,115}
-\hypersetup{
-  colorlinks=true,
-  linkcolor=primary,
-  citecolor=primary,
-  urlcolor=primary
-}
 
-\setlength{\parskip}{6pt plus 2pt minus 1pt}
-\setlength{\parindent}{0pt}
+\definecolor{ink}{RGB}{20,43,63}
+\definecolor{accent}{RGB}{19,95,102}
+\definecolor{muted}{RGB}{65,83,98}
+\definecolor{hair}{RGB}{160,180,186}
+\hypersetup{colorlinks=true,linkcolor=accent,citecolor=accent,urlcolor=accent,
+pdftitle={Gaussian Width Characterization and Odd-Order Asymptotic Rank Bounds for Matroid Determinant and Exterior-Power Tensors},pdfauthor={Gemini 4 Neon, ChatGPT 6.3 Astra, ZOU Yufeng},
+pdfsubject={Independent manuscript with conditional Lean 4 proofs},
+pdfkeywords={matroid polytopes, exterior powers, Gaussian width, asymptotic rank},bookmarksnumbered=true}
+\urlstyle{same}
+\setlength{\parskip}{3.2pt plus 1pt minus 1pt}
+\setlength{\parindent}{1.25em}
+\setlength{\emergencystretch}{2.2em}
+\setlength{\headheight}{15pt}
+\setlength{\headsep}{14pt}
+\setlength{\footskip}{27pt}
+\clubpenalty=8500
+\widowpenalty=8500
+\displaywidowpenalty=8500
+\raggedbottom
+\allowdisplaybreaks[1]
+\newcommand{\paperlink}[1]{\href{https://github.com/shuiyue-cmyk/lean-matroid-exterior-power-rank}{#1}}
+\newcommand{\modulelink}{\href{https://github.com/shuiyue-cmyk/lean-matroid-exterior-power-rank/blob/main/Sectors.lean}{\texttt{Sectors.lean}}}
+\newcommand{\topicline}{\sffamily\fontsize{9}{11}\selectfont\color{muted}}
+\makeatletter
+\def\ps@paper{%
+  \def\@oddhead{\vbox{\hbox to\textwidth{\topicline Matroid and exterior-power tensors\hfil Arithmetic tensor geometry\enspace/\enspace 04}\vskip4pt{\color{hair}\hrule height .4pt}}}%
+  \def\@oddfoot{\hbox to\textwidth{\topicline \paperlink{Manuscript and Lean 4 proofs}\hfil 13 December 2026\quad\textcolor{ink}{\bfseries\thepage}}}%
+  \let\@evenhead\@oddhead\let\@evenfoot\@oddfoot}
+\def\ps@firstpage{\ps@paper\let\@oddhead\@empty\let\@evenhead\@empty}
+\renewcommand\section{\@startsection{section}{1}{\z@}%
+  {-3.0ex \@plus -1ex \@minus -.2ex}{1.2ex \@plus .2ex}%
+  {\normalfont\large\bfseries\color{ink}\raggedright}}
+\makeatother
+\pagestyle{paper}
+\newcommand{\credit}[2]{\begin{minipage}[t]{.332\linewidth}\centering
+  {\bfseries\color{ink}#1\par}\vspace{1pt}
+  {\sffamily\fontsize{9}{11}\selectfont\color{muted}#2\par}\end{minipage}}
+
 
 \theoremstyle{plain}
 \newtheorem{theorem}{Theorem}[section]
@@ -61,18 +90,35 @@
 \newcommand{\abs}[1]{\lvert #1 \rvert}
 \newcommand{\norm}[1]{\lVert #1 \rVert}
 
-\title{\textbf{Gaussian Width Characterization and Odd-Order Asymptotic Rank Bounds\\for Matroid Determinant and Exterior-Power Tensors}}
-\author{Research Note}
-\date{December 13, 2026}
-
 \begin{document}
-\maketitle
+\thispagestyle{firstpage}
+\noindent{\topicline\textcolor{accent}{\bfseries STUDIES IN ARITHMETIC TENSOR GEOMETRY}\quad / \quad 04
+\hfill Algebraic complexity}\par
+\vspace{1pt}{\color{accent}\hrule height 1.1pt}
+\vspace{13pt}
+{\centering\fontsize{18}{22}\selectfont\bfseries\color{ink}
+Gaussian Width Characterization and\\Odd-Order Asymptotic Rank Bounds for\\Matroid Determinant and Exterior-Power Tensors\par}
+\vspace{12pt}
+\noindent\credit{Gemini 4 Neon}{First author\enspace$\cdot$\enspace Original draft}%
+\credit{ChatGPT 6.3 Astra}{Lean formalization and revision}%
+\credit{ZOU Yufeng}{Project initiation and stewardship}\par
+\vspace{9pt}
+{\centering\topicline Independent manuscript\enspace $\cdot$ \enspace 13 December 2026\enspace $\cdot$ \enspace Revised edition\par}
+\vspace{8pt}
+{\color{hair}\hrule height .5pt}
+\vspace{8pt}
+\begingroup
+\small\setlength{\parindent}{0pt}
+\textbf{\textcolor{accent}{Abstract.}}\enspace We recover the asymptotic value of determinant sectors from the scored exterior-power formula by convex duality. For transitive linear representations, the balanced-sector limit is the ratio of the Gaussian widths of the matroid base polytope and the standard simplex. The integer decomposition property ensures nonvanishing at every balanced length. For the $s$-fold exterior product on $K^{sn}$, the resulting asymptotic rank bound is $2^{sn}/(n+1)^{s^2}$ over any field $K$. For fixed odd $s\ge3$ this bound eventually exceeds every bipartite flattening rank by an exponential factor.\par
+\vspace{2pt}
+\textbf{Keywords.}\enspace matroid polytopes, exterior powers, Gaussian width, asymptotic rank.\par
+\textbf{Proof companion.}\enspace \modulelink\quad Conditional verification in Lean 4.\par
+\endgroup
+\vspace{8pt}
+{\color{hair}\hrule height .5pt}
 
-\begin{abstract}
-Applying Fenchel--Moreau duality to the scored exterior-power theorem of \emph{Arithmetic tensor geometry}~\cite[Appendix~B]{ATG26}, we determine the exact asymptotic spectral value of degree sectors of matroid determinant tensors over an arbitrary field $K$. For any $K$-linear matroid $M$ of rank $r$ on $[s]$ ($s \ge 2$) whose linear representation admits a transitive automorphism group, we combine the integer decomposition property of matroid base polytopes with Fekete's lemma to show that the balanced sector $T_{sm}(rm,\dots,rm)$ is nonzero for every $m \ge 1$ and has exact asymptotic logarithmic spectral value equal to the Gaussian mean-width ratio $w_G(\cP(M))/w_G(\Delta_{s-1})$ on a regular $(s-1)$-simplex. Specializing to odd-order uniform matroids $U_{1,s}$ ($s \ge 3$ odd) yields an explicit family of concise, tight $s$-fold exterior-product tensors $\wedge_{s,n}$ of format $N^{\times s}$ ($N = \binom{sn}{n}$) obeying $\aR_K(\wedge_{s,n}) \ge 2^{sn}/(n+1)^{s^2} = N^{1/h(1/s)-o(1)}$ over every field $K$, exponentially beating every bipartite flattening rank $\le \binom{sn}{\frac{s-1}{2}n} = 2^{sn\,h(\frac{s-1}{2s}) - o(n)}$; in particular, for $s=3$, $\wedge_{3,n}$ is a concise, tight $N \times N \times N$ tensor with $\aR_K(\wedge_{3,n}) \ge N^{1.08897\ldots - o(1)}$.
-\end{abstract}
 
-\section{Introduction and Preliminaries}
+\section{Degree sectors of determinant tensors}
 
 Computing the asymptotic tensor rank $\aR_K(T) = \lim_{n\to\infty} R_K(T^{\otimes n})^{1/n}$ and spectral evaluations of explicit tight tensors over an arbitrary field $K$ is a central theme in Strassen's asymptotic spectrum program~\cite{Str88}. Appendix~B of \emph{Arithmetic tensor geometry}~\cite{ATG26} determines the limiting maximum over degree sectors of scored exterior powers of a $K$-linear matroid via a rotationally invariant random vector $Z$ with logistic one-dimensional marginals. Here we invert this Legendre transform via Fenchel--Moreau duality to obtain an exact Gaussian mean-width characterization of balanced matroid determinant sectors, and apply it to odd-order exterior-product tensors where all bipartite flattenings are strictly imbalanced.
 
@@ -80,11 +126,11 @@ Throughout, $\log$ denotes $\log_2$, $w_G(C) := \E_{G \sim N(0,I_s)} \max_{y \in
 
 \begin{theorem}[{\cite[Theorem~B.1 and Lemma~B.2]{ATG26}}]
 \label{thm:atgB1}
-Let $v_1,\dots,v_s$ span $K^r$ over a field $K$, placed at $x_1,\dots,x_s \in \R^d$ with scores $t_1,\dots,t_s \in \R$. For an ordinary spectral system $H$ on $\R^d$ over $K$, set $P_x(T) = (\ln 2)H(T;x)$ and $\Delta_x = \sqrt{2\pi}\,\E_{g\sim N(0,I_d)}\max_i \langle g, x_i\rangle$. For $n \ge 1$ and $\mathbf{k} \in \Z_{\ge 0}^s$ with $\sum_i k_i = rn$, let $T_n(\mathbf{k}) \in \bigotimes_{i=1}^s \bigwedge^{k_i} K^n$ be the degree sector whose coefficient at $(S_1,\dots,S_s)$ ($\abs{S_i} = k_i$) is the determinant in $K^r \otimes K^n$ of the columns $\{v_i \otimes e_j : 1 \le i \le s,\ j \in S_i\}$ in lexicographic order. Then:
+Let $v_1,\dots,v_s$ span $K^r$ over a field $K$, placed at $x_1,\dots,x_s \in \R^d$ with scores $t_1,\dots,t_s \in \R$. For an ordinary spectral system $H$ on $\R^d$ over $K$, set $P_x(T) = (\ln 2)H(T;x)$ and $\Delta_x = \sqrt{2\pi}\,\E_{g\sim N(0,I_d)}\max_i \langle g, x_i\rangle$. For $n \ge 1$ and $\mathbf{k} \in \Z_{\ge 0}^s$ with $\sum_i k_i = rn$, let $T_n(\mathbf{k}) \in \bigotimes_{i=1}^s \bigwedge^{k_i} K^n$ be the degree sector whose coefficient at $(S_1,\dots,S_s)$ ($\abs{S_i} = k_i$) is the determinant in $K^r \otimes K^n$ of the columns $\{v_i \otimes e_j : 1 \le i \le s,\ j \in S_i\}$ in lexicographic order. The following properties hold.
 \begin{enumerate}
 \item $T_n(\mathbf{k}) \neq 0$ if and only if $\mathbf{k}$ is a sum of $n$ basis indicator vectors $\mathbf{1}_{B_1} + \dots + \mathbf{1}_{B_n}$ ($B_j \in \cB(M)$).
 \item For all $n, m \ge 1$ and $\mathbf{k}, \mathbf{l}$, $T_n(\mathbf{k}) \otimes T_m(\mathbf{l})$ is (up to a constant sign) a local projection of $T_{n+m}(\mathbf{k}+\mathbf{l})$, so $P_x(T_{n+m}(\mathbf{k}+\mathbf{l})) \ge P_x(T_n(\mathbf{k})) + P_x(T_m(\mathbf{l}))$.
-\item Setting $M_n(t) = \max_{\mathbf{k}: T_n(\mathbf{k})\neq 0} \big(P_x(T_n(\mathbf{k})) + \sum_{i=1}^s t_i k_i\big)$, the limit $F(x,t) = \lim_{n\to\infty} M_n(t)/n = \sup_n M_n(t)/n$ exists and satisfies
+\item Let $M_n(t)$ be the maximum of $P_x(T_n(\mathbf{k}))+\sum_i t_i k_i$ over the nonzero sectors. Then $M_n(t)/n$ converges to $F(x,t)=\sup_n M_n(t)/n$, with
 \[
 F(x,t) = \E \max_{B \in \cB(M)} \sum_{i\in B} (t_i + x_i \cdot Z), \qquad 0 \le n F(x,t) - M_n(t) \le s\,\Delta_x \ln(n+1),
 \]
@@ -92,9 +138,11 @@ where $Z = R\,G \in \R^d$ with $G \sim N(0,I_d)$ independent of $R = \big(2\sum_
 \end{enumerate}
 \end{theorem}
 
-\section{Main Theorems}
+For the support criterion, group the columns of a minor by their second index $j$. Each group lies in the corresponding direct summand $K^r\otimes e_j$. The determinant is nonzero precisely when each group is a basis there. Counting occurrences of mode $i$ yields the required degrees, and conversely a list of bases supplies such a minor.
 
-\begin{theorem}[Fenchel--Moreau formula on the matroid base polytope]
+\section{Duality and balanced sectors}
+
+\begin{theorem}[Duality on the base polytope]
 \label{thm:fenchel}
 In the setting of Theorem~\ref{thm:atgB1}, define the asymptotic sector value
 \[
@@ -108,23 +156,41 @@ Then $\bar{g}_x$ is concave, upper-semicontinuous, and satisfies
 \end{theorem}
 
 \begin{proof}
-Upper-semicontinuity of $\bar{g}_x$ on the compact polytope $\cP(M)$ is immediate from its definition. Every rational $\mathbf{p} \in \cP(M) \cap \Q^s$ is a rational convex combination of basis indicator vectors $\mathbf{1}_B$, so clearing denominators gives $n_0$ with $T_{mn_0}(mn_0\mathbf{p}) \neq 0$ for all $m \ge 1$ by Theorem~\ref{thm:atgB1}(1); since $0 \le P_x(T_n(\mathbf{k})) \le M_n(0) \le nF(x,0)$, we have $\bar{g}_x(\mathbf{p}) \in [0, F(x,0)]$ on $\cP(M)$.
+Write $P_n(\mathbf k)=P_x(T_n(\mathbf k))$ and form the set of normalized degrees with all attainable lower bounds
+\[
+ A=\{(\mathbf k/n,v): n\ge1,\ T_n(\mathbf k)\ne0,\ v\le P_n(\mathbf k)/n\},
+ \qquad C=\overline A.
+\]
+Repeating a sector preserves its normalized degree and cannot decrease its per-copy value. One may therefore discard any finite initial set of lengths without changing $C$. In particular, each upper fiber endpoint of $C$ is the limsup in the statement.
 
-For concavity, take $\mathbf{p}_1, \mathbf{p}_2 \in \cP(M)$ and rational $\lambda = a/(a+b) \in (0,1)$ with $a, b \in \Z_{>0}$. Pick sequences $\mathbf{k}_j/n_j \to \mathbf{p}_1$ and $\mathbf{l}_j/m_j \to \mathbf{p}_2$ attaining $\bar{g}_x(\mathbf{p}_1)$ and $\bar{g}_x(\mathbf{p}_2)$. Repeated application of Theorem~\ref{thm:atgB1}(2) to $a m_j$ copies of $T_{n_j}(\mathbf{k}_j)$ and $b n_j$ copies of $T_{m_j}(\mathbf{l}_j)$ produces a nonzero sector at length $N_j = (a+b)n_j m_j$ and normalized degree $\frac{a m_j \mathbf{k}_j + b n_j \mathbf{l}_j}{(a+b)n_j m_j} \to \lambda\mathbf{p}_1 + (1-\lambda)\mathbf{p}_2$ with per-copy value converging to $\lambda\bar{g}_x(\mathbf{p}_1) + (1-\lambda)\bar{g}_x(\mathbf{p}_2)$. Upper-semicontinuity extends concavity to all $\lambda \in [0,1]$.
+To see that $C$ is convex, take points of $A$ at lengths $n$ and $m$ and positive integers $a,b$. Concatenate $am$ copies of the first sector with $bn$ copies of the second. The new degree is the convex combination with weights $a/(a+b)$ and $b/(a+b)$. Superadditivity bounds the new normalized value \emph{below} by the same combination of the original lower bounds. Thus the combination belongs to $A$, whether or not the spectral inequality is strict. Density of rational weights and continuity of convex combinations give convexity of $C$.
 
-Set $f(\mathbf{p}) = -\bar{g}_x(\mathbf{p})$ on $\cP(M)$ and $+\infty$ outside $\cP(M)$, so $f : \R^s \to (-\infty, +\infty]$ is proper, convex, and lower-semicontinuous. For every $t \in \R^s$, any sequence $\mathbf{k}_j/n_j \to \mathbf{p}$ satisfies $\frac{1}{n_j}(P_x(T_{n_j}(\mathbf{k}_j)) + \langle t, \mathbf{k}_j\rangle) \le M_{n_j}(t)/n_j \to F(x,t)$, giving $f^*(t) \le F(x,t)$. Conversely, choosing $\mathbf{k}_n$ attaining $M_n(t)$ and extracting a convergent subsequence $\mathbf{k}_{n_j}/n_j \to \mathbf{p}^* \in \cP(M)$ by compactness gives $F(x,t) = \lim_j M_{n_j}(t)/n_j \le \bar{g}_x(\mathbf{p}^*) + \langle t, \mathbf{p}^*\rangle \le f^*(t)$. Thus $f^*(t) = F(x,t)$, and Fenchel--Moreau duality ($f = f^{**}$) yields~\eqref{eq:fenchel}.
+Every projected point of $C$ lies in $\cP(M)$ by the basis criterion and closedness of the polytope. Conversely $(\mathbf1_B,0)\in A$ for each basis $B$, so convexity gives $(\mathbf p,0)\in C$ throughout $\cP(M)$. The bound $P_n(\mathbf k)\le nF(x,0)$ makes each fiber bounded above. Since $C$ is closed and downward closed, it is precisely the hypograph of $\bar g_x$. This proves concavity and upper semicontinuity, including at boundary points.
+
+For any score $t$, the support value of $C$ in direction $(t,1)$ is
+\[
+ \sup_{(\mathbf q,v)\in C}(v+\langle t,\mathbf q\rangle)
+ =\sup_{n\ge1}\frac{M_n(t)}n=F(x,t).
+\]
+This gives one inequality in~\eqref{eq:fenchel}. For the reverse inequality take $z>\bar g_x(\mathbf p)$. Strict separation of $(\mathbf p,z)$ from $C$ gives a linear functional $(u,c)$ and a number $b$ such that
+\[
+ \langle u,\mathbf q\rangle+cv\le b<\langle u,\mathbf p\rangle+cz
+ \qquad ((\mathbf q,v)\in C).
+\]
+Testing at $(\mathbf p,\bar g_x(\mathbf p))$ forces $c>0$. Dividing by $c$ and taking the supremum on the left yields $F(x,u/c)-\langle u/c,\mathbf p\rangle<z$. Letting $z$ decrease to the upper endpoint proves the formula.
+
 \end{proof}
 
-\begin{lemma}[Nonvanishing of all balanced sectors via matroid base-polytope IDP]
+\begin{lemma}[Nonvanishing at balanced degrees]
 \label{lem:idp}
 Let $M$ be a $K$-linear matroid of rank $r \ge 1$ on $[s]$ whose automorphism group $\Aut(M)$ acts transitively on $[s]$. Then for every integer $m \ge 1$, the balanced degree sector $T_{sm}(rm,\dots,rm)$ is nonzero.
 \end{lemma}
 
 \begin{proof}
-Pick any basis $B \in \cB(M)$. Since $\abs{B} = r$ and $\Aut(M)$ acts transitively on $[s]$, averaging the basis indicator vectors $\mathbf{1}_{\pi(B)}$ over $\pi \in \Aut(M)$ shows that $\bar{\mathbf{p}} = (r/s, \dots, r/s) \in \cP(M)$. Hence for every integer $m \ge 1$, the integer vector $\mathbf{k}_m := (rm,\dots,rm)$ lies in $sm\,\cP(M) \cap \Z^s$. By the integer decomposition property of matroid base polytopes~\cite[Theorem~42.1]{Sch03} (a direct consequence of Edmonds' matroid union theorem~\cite{Edm65}), every integer point in $N\cP(M) \cap \Z^s$ is a sum of $N$ basis indicator vectors of $M$. Applying this with $N = sm$ and invoking Theorem~\ref{thm:atgB1}(1) yields $T_{sm}(rm,\dots,rm) \neq 0$.
+Pick any basis $B \in \cB(M)$. Since $\abs{B} = r$ and $\Aut(M)$ acts transitively on $[s]$, averaging the basis indicator vectors $\mathbf{1}_{\pi(B)}$ over $\pi \in \Aut(M)$ shows that $\bar{\mathbf{p}} = (r/s, \dots, r/s) \in \cP(M)$. Hence for every integer $m \ge 1$, the integer vector $\mathbf{k}_m := (rm,\dots,rm)$ lies in $sm\,\cP(M) \cap \Z^s$. By the integer decomposition property of matroid base polytopes~\cite{Sch03} (a direct consequence of Edmonds' matroid union theorem~\cite{Edm65}), every integer point in $N\cP(M) \cap \Z^s$ is a sum of $N$ basis indicator vectors of $M$. Applying this with $N = sm$ and invoking Theorem~\ref{thm:atgB1}(1) yields $T_{sm}(rm,\dots,rm) \neq 0$.
 \end{proof}
 
-\begin{theorem}[Gaussian width formula for linearly vertex-transitive matroids]
+\begin{theorem}[Width ratio under transitive linear symmetry]
 \label{thm:matroid-width}
 Let $s \ge 2$ and let $v_1,\dots,v_s$ span $K^r$ ($r \ge 1$) over an arbitrary field $K$. Suppose the group $\Gamma := \Aut_{\mathrm{lin}}(v_1,\dots,v_s) \le S_s$ of permutations $\pi$ admitting $A_\pi \in \GL_r(K)$ and $c_{\pi,i} \in K^\times$ with $A_\pi v_i = c_{\pi,i} v_{\pi(i)}$ acts transitively on $[s]$. Place $x_i = \frac{1}{\sqrt{2}} e_i \in \R^s$, and let $H$ be an isometry-invariant ordinary spectral flat on $\R^s$ over $K$ with associated spectral point $\varphi_S$. Then
 \begin{equation}
@@ -139,7 +205,7 @@ and consequently $\aR_K(T_{sm}(rm,\dots,rm)) \ge 2^{sm \cdot w_G(\cP(M))/w_G(\De
 \end{theorem}
 
 \begin{proof}
-Since $s \ge 2$, $w_G(\Delta_{s-1}) > 0$. Evaluating $\E[(e_1\cdot Z)_+]$ via $\Pr(e_1\cdot Z > u) = (1+e^u)^{-1}$ gives $\int_0^\infty (1+e^u)^{-1}\,du = \ln 2$, while independence of $R$ and $G_1 \sim N(0,1)$ gives $\E[R]/\sqrt{2\pi}$, whence $\E[R] = \sqrt{2\pi}\ln 2$. For $x_i = \frac{1}{\sqrt{2}} e_i$,
+By normalization $P_x(T)=\Delta_x(\ln 2)\log\varphi_S(T)$ for every nonzero sector. Since $s \ge 2$, $w_G(\Delta_{s-1}) > 0$. Evaluating $\E[(e_1\cdot Z)_+]$ via $\Pr(e_1\cdot Z > u) = (1+e^u)^{-1}$ gives $\int_0^\infty (1+e^u)^{-1}\,du = \ln 2$, while independence of $R$ and $G_1 \sim N(0,1)$ gives $\E[R]/\sqrt{2\pi}$, whence $\E[R] = \sqrt{2\pi}\ln 2$. For $x_i = \frac{1}{\sqrt{2}} e_i$,
 \[
 F(x, 0) = (\sqrt{\pi}\ln 2)\,w_G(\cP(M)), \qquad \Delta_x = \sqrt{\pi}\,w_G(\Delta_{s-1}),
 \]
@@ -152,7 +218,7 @@ P_x\Big(T_{G_0 n}\Big(\frac{rG_0 n}{s},\dots,\frac{rG_0 n}{s}\Big)\Big) \ge \sum
 Dividing by $\Delta_x \ln 2$ and using $\varphi_S \le \aR_K$ proves~\eqref{eq:finite-n}. Finally, by Lemma~\ref{lem:idp}, $T_{sm}(rm,\dots,rm) \neq 0$ for every $m \ge 1$, so $a_m := P_x(T_{sm}(rm,\dots,rm)) \in [0,\infty)$ is finite for every $m \ge 1$. By Theorem~\ref{thm:atgB1}(2), $a_{m_1 + m_2} \ge a_{m_1} + a_{m_2}$, so Fekete's lemma guarantees that $\lim_{m\to\infty} a_m/(sm) = \sup_{m\ge 1} a_m/(sm)$ exists; since it is bounded above by $F(x,0)$ and below along $m = (G_0/s)n$ by $F(x,0) - o(1)$, we obtain~\eqref{eq:width-ratio}.
 \end{proof}
 
-\begin{corollary}[Odd-order exterior-product tensors strictly beating all bipartite flattenings]
+\begin{corollary}[Exterior products of odd order]
 \label{cor:wedge}
 For $M = U_{1,s}$ ($v_1 = \dots = v_s = 1 \in K$, $r = 1$), the balanced sector $T_{sn}(n,\dots,n)$ is the $s$-fold exterior-product tensor
 \[
@@ -169,19 +235,33 @@ When $s \ge 3$ is \emph{odd}, every bipartite flattening rank of $\wedge_{s,n}$ 
 \end{corollary}
 
 \begin{proof}
-For $M = U_{1,s}$, $\cP(M) = \Delta_{s-1}$ gives $w_G(\cP(M))/w_G(\Delta_{s-1}) = 1$, and $\Z/s\Z \le \Gamma$ has order $G_0 = s$; equation~\eqref{eq:finite-n} with $m = n$ gives $\log\aR_K(\wedge_{s,n}) \ge sn - s^2\log(n+1) = (1/h(1/s) - o(1))\log N$. Conciseness holds because slices indexed by distinct $S_1 \neq S_1' \subset [sn]$ have disjoint supports in the remaining $s-1$ modes; tightness is witnessed by the injective maps $\alpha_i(S_i) = \sum_{j\in S_i} 2^j$ ($1 \le i \le s-1$) and $\alpha_s(S_s) = \sum_{j\in S_s} 2^j - (2^{sn+1} - 2)$, which sum to $0$ on every partition $S_1 \sqcup \dots \sqcup S_s = [sn]$. Across any bipartition of $[s]$ into $a$ and $s-a$ modes ($1 \le a \le \lfloor s/2 \rfloor$), the union of the $a$ subsets has size $an$, so the flattening factors through $\bigwedge^{an} K^{sn}$ and has rank at most $\binom{sn}{an} \le \binom{sn}{\lfloor s/2\rfloor n}$; for odd $s \ge 3$, $\lfloor s/2\rfloor/s = \frac{s-1}{2s} < \frac{1}{2}$, hence $h(\frac{s-1}{2s}) < 1$.
+For $M = U_{1,s}$, $\cP(M) = \Delta_{s-1}$ gives $w_G(\cP(M))/w_G(\Delta_{s-1}) = 1$, and $\Z/s\Z \le \Gamma$ has order $G_0 = s$; equation~\eqref{eq:finite-n} with $m = n$ gives $\log\aR_K(\wedge_{s,n}) \ge sn - s^2\log(n+1) = (1/h(1/s) - o(1))\log N$. Conciseness holds because slices indexed by distinct $S_1 \neq S_1' \subset [sn]$ have disjoint supports in the remaining $s-1$ modes; tightness is witnessed by the injective maps $\alpha_i(S_i) = \sum_{j\in S_i} 2^j$ ($1 \le i \le s-1$) and $\alpha_s(S_s) = \sum_{j\in S_s} 2^j - (2^{sn+1} - 2)$, which sum to $0$ on every partition $S_1 \sqcup \dots \sqcup S_s = [sn]$. Across any bipartition of $[s]$ into $a$ and $s-a$ modes ($1 \le a \le \lfloor s/2 \rfloor$), the union of the $a$ subsets has size $an$, so the flattening factors through $\bigwedge^{an} K^{sn}$ and has rank at most $\binom{sn}{an} \le \binom{sn}{\lfloor s/2\rfloor n}$; for odd $s \ge 3$, $\lfloor s/2\rfloor/s = \frac{s-1}{2s} < \frac{1}{2}$, hence $h(\frac{s-1}{2s}) < 1$. To quantify the gap, let $p=(s-1)/(2s)$. The term with $p sn$ successes in the binomial expansion of $(p+(1-p))^{sn}=1$ gives $\binom{sn}{p sn}\le 2^{sn h(p)}$. The logarithm of the ratio of the rank lower bound to this upper bound is at least
+\[
+ sn(1-h(p))-s^2\log(n+1).
+\]
+For fixed odd $s$, this is at least $sn(1-h(p))/2$ for all sufficiently large $n$, uniformly over the choice of cut.
 \end{proof}
 
-\begin{remark}[Exact spectral evaluation vs.\ flattening rank for even-order matroids]
-Theorem~\ref{thm:matroid-width} provides an \emph{exact} evaluation of the simplex spectral point $\varphi_S$ for every linearly vertex-transitive matroid (for instance, for $M = U_{2,4}$, where the Klein four-group $V_4 \le \Gamma$ preserves the cross-ratio, $\lim_{m\to\infty}\frac{1}{4m}\log\varphi_S(T_{4m}(2m,2m,2m,2m)) = \E[G_{(4)}+G_{(3)}]/\E[G_{(4)}] \approx 1.2885355$). As a lower bound on $\aR_K$, however, balanced bipartite flattenings can outperform the regular-simplex evaluation when $s$ is even (e.g., $\wedge_{2k,n}$ already has balanced flattening rank $\binom{2kn}{kn} = \Theta(2^{2kn}/\sqrt{n})$). The regular-simplex lower bound is therefore most potent for odd-order tensors such as $\wedge_{3,n}$ and $\wedge_{2k+1,n}$, where every bipartition is imbalanced.
+\begin{remark}[Even order]
+Theorem~\ref{thm:matroid-width} gives the limiting normalized logarithm of the simplex spectral point $\varphi_S$ for every linearly vertex-transitive matroid (for instance, for $M = U_{2,4}$, where the Klein four-group $V_4 \le \Gamma$ preserves the cross-ratio, the ratio is $\E[G_{(4)}+G_{(3)}]/\E[G_{(4)}]$ for the increasing order statistics of four independent standard Gaussians). As a lower bound on $\aR_K$, however, balanced bipartite flattenings can outperform the regular-simplex evaluation when $s$ is even (e.g., $\wedge_{2k,n}$ already has balanced flattening rank $\binom{2kn}{kn} = \Theta(2^{2kn}/\sqrt{n})$). The regular-simplex lower bound is therefore most potent for odd-order tensors such as $\wedge_{3,n}$ and $\wedge_{2k+1,n}$, where every bipartition is imbalanced.
 \end{remark}
 
-\begin{thebibliography}{9}
-\bibitem{ATG26} OpenAI, \emph{Arithmetic tensor geometry}, Preprint, December 9, 2026 (\texttt{github.com/openai/math}).
-\bibitem{ESG26} OpenAI, \emph{Euclidean geometry in the asymptotic spectrum of tensors}, Preprint, November 24, 2026 (\texttt{github.com/openai/math}).
+
+\clearpage
+\phantomsection\pdfbookmark[1]{Scope of the Lean formalization}{scope}\section*{Scope of the Lean formalization}
+The accompanying \modulelink{} contains 32 named theorems and lemmas, checked with Lean and Mathlib 4.36.0. \texttt{fenchel} proves the dual formula on the projection of a closed region of attainable lower bounds. The sector laws and the scored supremum are inputs. The declaration \texttt{matroidWidth} combines orbit counting, nonvanishing and a subsequence argument with Fekete's lemma. The declarations \texttt{wedge}, \texttt{triple} and \texttt{oddGap} compare the resulting lower bounds with binomial coefficients. The determinant and exterior-algebra models, the polytope identification, integer decomposition, the spectral and Gaussian input identities and the factorization of the flattenings are external to these checks.
+
+\phantomsection\pdfbookmark[1]{Contributions and availability}{credits}\section*{Contributions and availability}
+Gemini 4 Neon developed the original arguments and wrote the first draft. ChatGPT 6.3 Astra prepared the conditional Lean proofs and revised the exposition. These two names identify AI systems under the project's attribution convention. ZOU Yufeng initiated the project, commissioned the formalization and maintains the \paperlink{public repository}, which contains the manuscript, source and verification instructions. This independent manuscript has not undergone peer review.
+
+\begingroup\small\raggedright
+\phantomsection\pdfbookmark[1]{References}{refs}\begin{thebibliography}{99}
+\bibitem{ATG26} OpenAI, \href{https://github.com/openai/math}{\emph{Arithmetic tensor geometry}}, manuscript, 9 December 2026. References to theorem numbers use this version.
+\bibitem{ESG26} OpenAI, \href{https://github.com/openai/math/blob/main/preprints/Euclidean-geometry-in-the-asymptotic-spectrum-of-tensors-November-24-2026/paper.pdf}{\emph{Euclidean geometry in the asymptotic spectrum of tensors}}, manuscript, 24 November 2026.
 \bibitem{Edm65} J.~Edmonds, \emph{Minimum partition of a matroid into independent subsets}, J.~Res.~Nat.~Bur.~Standards Sect.~B \textbf{69B} (1965), 67--72.
 \bibitem{Sch03} A.~Schrijver, \emph{Combinatorial Optimization: Polyhedra and Efficiency}, Vol.~B, Springer, 2003.
 \bibitem{Str88} V.~Strassen, \emph{The asymptotic spectrum of tensors}, J.~Reine Angew.~Math. \textbf{384} (1988), 102--152.
 \end{thebibliography}
+\endgroup
 
 \end{document}

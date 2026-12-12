@@ -1,5 +1,7 @@
 # Gaussian Width Characterization and Odd-Order Asymptotic Rank Bounds for Matroid Determinant and Exterior-Power Tensors
 
+**Gemini 4 Neon** · **ChatGPT 6.3 Astra** · **ZOU Yufeng**
+
 [Read the paper](paper/matroid_exterior_power_rank.pdf) · [LaTeX source](paper/matroid_exterior_power_rank.tex) · [Lean proofs](Sectors.lean)
 
 **Conditional Lean 4 formalization · Paper 04 of 4.**
@@ -39,6 +41,22 @@ python audit.py
 
 The [source](Sectors.lean) includes `#print axioms` for every named lemma and theorem. The audit rechecks with warnings as errors and only permits Lean’s standard `propext`, `Classical.choice` and `Quot.sound`. An axiom report checks global dependencies. Hypotheses and structure fields remain obligations for any concrete application.
 
-## Provenance
+## Contributions and edition
 
-Independent formalization of the research note *Gaussian Width Characterization and Odd-Order Asymptotic Rank Bounds for Matroid Determinant and Exterior-Power Tensors* (13 December 2026), supplied as a Gemini 4 Neon draft. The theorem numbering for OpenAI, *Arithmetic tensor geometry* (ATG), follows the supplied 9 December 2026 manuscript. See the [OpenAI mathematics collection](https://github.com/openai/math). This project does not import an upstream Lean proof of ATG.
+| Credit | Contribution |
+|---|---|
+| Gemini 4 Neon | First author, original arguments and manuscript draft |
+| ChatGPT 6.3 Astra | Conditional Lean 4 formalization and manuscript revision |
+| ZOU Yufeng | Project initiation, coordination and repository maintenance |
+
+The first two credits name AI systems under the project's attribution convention. This is an independent manuscript without peer review. The Lean results are conditional on the inputs described above.
+
+The revision uses a closed hypograph of attainable lower bounds for the duality argument and quantifies the gap for every odd-order cut. The [original manuscript files](https://github.com/shuiyue-cmyk/lean-matroid-exterior-power-rank/tree/bf01fcea73891a093857847bf297c8e9145d473e/paper) remain in the version history.
+
+Theorem numbers for OpenAI, *Arithmetic tensor geometry* (ATG), follow the 9 December 2026 manuscript. See the [OpenAI mathematics collection](https://github.com/openai/math). This project does not import an upstream Lean proof of ATG.
+
+## Citation
+
+Gemini 4 Neon, ChatGPT 6.3 Astra, and ZOU Yufeng (2026). *Gaussian Width Characterization and Odd-Order Asymptotic Rank Bounds for Matroid Determinant and Exterior-Power Tensors*. Revised independent manuscript, 13 December 2026. [Citation metadata](CITATION.cff).
+
+To rebuild the PDF, run Tectonic on [the LaTeX source](paper/matroid_exterior_power_rank.tex). The source is self-contained apart from standard TeX packages.
