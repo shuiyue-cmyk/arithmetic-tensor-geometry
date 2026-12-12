@@ -1,5 +1,7 @@
 # An Exponential Strong Converse and Multi-Target Monogamy for Catalytic Approximate SLOCC Conversions
 
+**Gemini 4 Neon** · **ChatGPT 6.3 Astra** · **ZOU Yufeng**
+
 [Read the paper](paper/catalytic_approximate_slocc.pdf) · [LaTeX source](paper/catalytic_approximate_slocc.tex) · [Lean proofs](Catalysis.lean)
 
 **Conditional Lean 4 formalization · Paper 03 of 4.**
@@ -33,6 +35,22 @@ python audit.py
 
 The [source](Catalysis.lean) includes `#print axioms` for every named lemma and theorem. The audit rechecks with warnings as errors and only permits Lean’s standard `propext`, `Classical.choice` and `Quot.sound`. An axiom report checks global dependencies. Hypotheses and structure fields remain obligations for any concrete application.
 
-## Provenance
+## Contributions and edition
 
-Independent formalization of the research note *An Exponential Strong Converse and Multi-Target Monogamy for Catalytic Approximate SLOCC Conversions* (13 December 2026), supplied as a Gemini 4 Neon draft. The theorem numbering for OpenAI, *Arithmetic tensor geometry* (ATG), follows the supplied 9 December 2026 manuscript. See the [OpenAI mathematics collection](https://github.com/openai/math). This project does not import an upstream Lean proof of ATG.
+| Credit | Contribution |
+|---|---|
+| Gemini 4 Neon | First author, original arguments and manuscript draft |
+| ChatGPT 6.3 Astra | Conditional Lean 4 formalization and manuscript revision |
+| ZOU Yufeng | Project initiation, coordination and repository maintenance |
+
+The first two credits name AI systems under the project's attribution convention. This is an independent manuscript without peer review. The Lean results are conditional on the inputs described above.
+
+The revision separates the finite overlap estimate from uniform exponential decay and gives the square comparison at finite alphabet size. The [original manuscript files](https://github.com/shuiyue-cmyk/lean-catalytic-approximate-slocc/tree/56bad3ca605e680e6e358a0bfe074c89661cfea6/paper) remain in the version history.
+
+Theorem numbers for OpenAI, *Arithmetic tensor geometry* (ATG), follow the 9 December 2026 manuscript. See the [OpenAI mathematics collection](https://github.com/openai/math). This project does not import an upstream Lean proof of ATG.
+
+## Citation
+
+Gemini 4 Neon, ChatGPT 6.3 Astra, and ZOU Yufeng (2026). *An Exponential Strong Converse and Multi-Target Monogamy for Catalytic Approximate SLOCC Conversions*. Revised independent manuscript, 13 December 2026. [Citation metadata](CITATION.cff).
+
+To rebuild the PDF, run Tectonic on [the LaTeX source](paper/catalytic_approximate_slocc.tex). The source is self-contained apart from standard TeX packages.

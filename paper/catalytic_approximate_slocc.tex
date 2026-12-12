@@ -1,22 +1,51 @@
 \documentclass[11pt,a4paper]{article}
 
-\usepackage[a4paper,margin=22mm]{geometry}
+\usepackage[a4paper,left=24mm,right=24mm,top=24mm,bottom=24mm]{geometry}
 \usepackage{lmodern}
 \usepackage{microtype}
 \usepackage{amsmath,amssymb,amsthm,mathtools}
 \usepackage{xcolor}
 \usepackage{hyperref}
 
-\definecolor{primary}{RGB}{24,62,115}
-\hypersetup{
-  colorlinks=true,
-  linkcolor=primary,
-  citecolor=primary,
-  urlcolor=primary
-}
 
-\setlength{\parskip}{6pt plus 2pt minus 1pt}
-\setlength{\parindent}{0pt}
+\definecolor{ink}{RGB}{20,43,63}
+\definecolor{accent}{RGB}{19,95,102}
+\definecolor{muted}{RGB}{65,83,98}
+\definecolor{hair}{RGB}{160,180,186}
+\hypersetup{colorlinks=true,linkcolor=accent,citecolor=accent,urlcolor=accent,
+pdftitle={An Exponential Strong Converse and Multi-Target Monogamy for Catalytic Approximate SLOCC Conversions},pdfauthor={Gemini 4 Neon, ChatGPT 6.3 Astra, ZOU Yufeng},
+pdfsubject={Independent manuscript with conditional Lean 4 proofs},
+pdfkeywords={entanglement conversion, catalysis, spectral functionals, strong converse},bookmarksnumbered=true}
+\urlstyle{same}
+\setlength{\parskip}{3.2pt plus 1pt minus 1pt}
+\setlength{\parindent}{1.25em}
+\setlength{\emergencystretch}{2.2em}
+\setlength{\headheight}{15pt}
+\setlength{\headsep}{14pt}
+\setlength{\footskip}{27pt}
+\clubpenalty=8500
+\widowpenalty=8500
+\displaywidowpenalty=8500
+\raggedbottom
+\allowdisplaybreaks[1]
+\newcommand{\paperlink}[1]{\href{https://github.com/shuiyue-cmyk/lean-catalytic-approximate-slocc}{#1}}
+\newcommand{\modulelink}{\href{https://github.com/shuiyue-cmyk/lean-catalytic-approximate-slocc/blob/main/Catalysis.lean}{\texttt{Catalysis.lean}}}
+\newcommand{\topicline}{\sffamily\fontsize{9}{11}\selectfont\color{muted}}
+\makeatletter
+\def\ps@paper{%
+  \def\@oddhead{\vbox{\hbox to\textwidth{\topicline Catalytic tensor conversions\hfil Arithmetic tensor geometry\enspace/\enspace 03}\vskip4pt{\color{hair}\hrule height .4pt}}}%
+  \def\@oddfoot{\hbox to\textwidth{\topicline \paperlink{Manuscript and Lean 4 proofs}\hfil 13 December 2026\quad\textcolor{ink}{\bfseries\thepage}}}%
+  \let\@evenhead\@oddhead\let\@evenfoot\@oddfoot}
+\def\ps@firstpage{\ps@paper\let\@oddhead\@empty\let\@evenhead\@empty}
+\renewcommand\section{\@startsection{section}{1}{\z@}%
+  {-3.0ex \@plus -1ex \@minus -.2ex}{1.2ex \@plus .2ex}%
+  {\normalfont\large\bfseries\color{ink}\raggedright}}
+\makeatother
+\pagestyle{paper}
+\newcommand{\credit}[2]{\begin{minipage}[t]{.332\linewidth}\centering
+  {\bfseries\color{ink}#1\par}\vspace{1pt}
+  {\sffamily\fontsize{9}{11}\selectfont\color{muted}#2\par}\end{minipage}}
+
 
 \theoremstyle{plain}
 \newtheorem{theorem}{Theorem}[section]
@@ -61,22 +90,43 @@
 \newcommand{\abs}[1]{\lvert #1 \rvert}
 \newcommand{\norm}[1]{\lVert #1 \rVert}
 
-\title{\textbf{An Exponential Strong Converse and Multi-Target Monogamy\\for Catalytic Approximate SLOCC Conversions}}
-\author{Research Note}
-\date{December 13, 2026}
-
 \begin{document}
-\maketitle
+\thispagestyle{firstpage}
+\noindent{\topicline\textcolor{accent}{\bfseries STUDIES IN ARITHMETIC TENSOR GEOMETRY}\quad / \quad 03
+\hfill Quantum information}\par
+\vspace{1pt}{\color{accent}\hrule height 1.1pt}
+\vspace{13pt}
+{\centering\fontsize{20}{24}\selectfont\bfseries\color{ink}
+An Exponential Strong Converse and\\Multi-Target Monogamy for Catalytic\\Approximate SLOCC Conversions\par}
+\vspace{12pt}
+\noindent\credit{Gemini 4 Neon}{First author\enspace$\cdot$\enspace Original draft}%
+\credit{ChatGPT 6.3 Astra}{Lean formalization and revision}%
+\credit{ZOU Yufeng}{Project initiation and stewardship}\par
+\vspace{9pt}
+{\centering\topicline Independent manuscript\enspace $\cdot$ \enspace 13 December 2026\enspace $\cdot$ \enspace Revised edition\par}
+\vspace{8pt}
+{\color{hair}\hrule height .5pt}
+\vspace{8pt}
+\begingroup
+\small\setlength{\parindent}{0pt}
+\textbf{\textcolor{accent}{Abstract.}}\enspace We study approximate tensor conversion by stochastic local operations and classical communication (SLOCC) when a catalyst must be returned exactly and independently of the output. A single averaged spectral functional bounds the total value of several simultaneous product targets, with a separate overlap penalty for each target. For a single target, a rate uniformly above the spectral threshold forces exponential decay of the Frobenius cosine. On a square with alphabet size $d$, the rate ceiling for subexponential overlap is $(1+1/\log_2 d)/\sqrt{2}$. This tends to $1/\sqrt{2}$ as $d$ grows, although all bipartite flattenings permit rate one.\par
+\vspace{2pt}
+\textbf{Keywords.}\enspace entanglement conversion, catalysis, spectral functionals, strong converse.\par
+\textbf{Proof companion.}\enspace \modulelink\quad Conditional verification in Lean 4.\par
+\endgroup
+\vspace{8pt}
+{\color{hair}\hrule height .5pt}
 
-\begin{abstract}
-We prove an exponential strong converse and simultaneous multi-target monogamy inequality for \emph{catalytic} approximate SLOCC conversions of multipartite tensors targeting products of shared labels (GHZ and EPR networks), under exact, uncorrelated return of an arbitrary nonzero catalyst tensor $K$. Using the single probability-averaged, tensor-product-additive spectral functional $\bar{H}$ constructed in Corollary~8.4 of \emph{Arithmetic tensor geometry}~\cite{ATG26}, we cancel $K$ and bound multiple simultaneous product outputs $Z_1 \otimes \dots \otimes Z_\ell$ via their individual point widths $\Delta(S_j)$. For a single target with $w(Y) > 0$ and $\Delta(S) > 0$, any catalytic protocol $X^{\otimes n}\otimes K_n \ge Z_n \otimes K_n$ targeting $Y^{\otimes m_n}$ at rate $R = m_n/n > \bar{H}(X)/w(Y)$ suffers exponential overlap decay $\gamma(Z_n, Y^{\otimes m_n}) \le 2^{-\frac{n}{2\Delta(S)}(R w(Y) - \bar{H}(X))}$. On the unit square, this yields an explicit asymptotic rate ceiling of $1/\sqrt{2}$ where every bipartite flattening rank and Strassen's asymptotic tensor rank allow rate $1$.
-\end{abstract}
 
-\section{Introduction and Preliminaries}
+\section{Catalytic conversion and a common spectral functional}
 
-In multipartite entanglement theory~\cite{VC15,VC17}, a tensor $A$ restricts to $B$ (written $A \ge B$, corresponding to stochastic local operations and classical communication, SLOCC) if $B$ is obtained from $A$ by local linear maps. A \emph{catalytic} conversion $X^{\otimes n} \otimes K \ge Z \otimes K$ allows an arbitrary auxiliary nonzero catalyst tensor $K$ that is returned exactly and uncorrelated with the output $Z$. While Strassen's asymptotic spectrum~\cite{Str88} bounds \emph{exact} catalytic conversions $X^{\otimes n} \otimes K \ge Y^{\otimes m} \otimes K$, controlling \emph{approximate} catalytic conversions---especially \emph{simultaneous multi-target} product conversions $X^{\otimes n} \otimes K \ge (Z_1 \otimes \dots \otimes Z_\ell) \otimes K$ where each $Z_j$ has Frobenius overlap $\gamma_j$ with $Y_j$---requires a single functional that is simultaneously restriction-monotone, tensor-product-additive, and valid for all correlation tests at once.
+Write $A\ge B$ when local linear maps take $A$ to $B$~\cite{VC15,VC17}. A catalytic protocol may borrow a nonzero tensor $K$, provided it returns $K$ exactly in tensor product with the output. For exact conversion, additivity of a spectral functional allows cancellation of this common factor~\cite{Str88}. Approximate conversion introduces a second issue. A functional useful for one target may be poor for another. The averaged functional below controls every target at once.
+
+For a finite set $P$, a shared label of size $q$ is $D_P(q)=\sum_{a=1}^q\bigotimes_{j\in P} e_a$. A product of these tensors may use several independent labels at one site. We group their local factors there. The restriction relation compares tensors on the union of the placements, adjoining one-dimensional factors at missing sites.
 
 Throughout, $\log$ denotes $\log_2$, $\Delta(S) = \sqrt{2\pi}\,\E_{g \sim N(0,I_k)}\max_{v\in S}\langle g, v\rangle$ is the normalized Gaussian mean width of $S \subset \R^k$, and for a product of shared labels $Y = \bigotimes_{\nu=1}^h D_{P_\nu}(q_\nu)$ on $S$, $w(Y) = \sum_{\nu=1}^h \Delta(P_\nu)\log q_\nu$.
+
+An ordinary spectral functional $H$ assigns real values to nonzero tensors, is additive on tensor products and cannot increase under restriction. Write $\cP_k(A)=\sup_H H(A)$ over ordinary functionals on the whole $k$-flat. Their common value on a product of shared labels is its weight $w$.
 
 \begin{theorem}[{\cite[Theorems~5.8 and~8.3, Corollary~8.4]{ATG26}}]
 \label{thm:cor84}
@@ -87,28 +137,29 @@ Fix $F \in \{\R, \C\}$ and $k \ge 1$. There exists a probability measure $\mu$ o
 simultaneously for every product of shared labels $Y$ on any finite $S \subset \R^k$ and every tensor $Z$ over $F$ of the same format with Frobenius cosine $\gamma = \abs{\langle Z, Y\rangle}/(\norm{Z}_F\norm{Y}_F) > 0$.
 \end{theorem}
 
-\section{Main Theorem and Explicit Separation}
+\clearpage\section{Product outputs and the rate bound}
 
-\begin{theorem}[Catalytic approximate SLOCC strong converse and multi-target monogamy]
+\begin{theorem}[Catalytic strong converse and monogamy]
 \label{thm:slocc}
-Fix $F \in \{\R, \C\}$ and $k \ge 1$, and let $\bar{H}(A) = \int H(A)\,d\mu(H)$ be the single additive functional of Theorem~\ref{thm:cor84}.
+Fix $F\in\{\R,\C\}$ and $k\ge1$. Let $\bar{H}(A) = \int H(A)\,d\mu(H)$ be the single additive functional of Theorem~\ref{thm:cor84}.
 \begin{enumerate}
-\item \emph{(Simultaneous multi-target catalytic monogamy for product outputs.)} Let $X, K, Z_1, \dots, Z_\ell$ be nonzero tensors over $F$ placed on finite sets $S, S_K, S_1, \dots, S_\ell \subset \R^k$, and let $Y_1, \dots, Y_\ell$ be products of shared labels on $S_1, \dots, S_\ell$ with Frobenius cosines $\gamma_j = \abs{\langle Z_j, Y_j\rangle}/(\norm{Z_j}_F\norm{Y_j}_F) > 0$. If the catalytic SLOCC conversion with exact, uncorrelated catalyst return
+\item \emph{Product outputs.} Let $X,K$ and all $Z_j$ be nonzero. For $1\le j\le\ell$, place $Z_j$ and its shared-label target $Y_j$ on $S_j\subset\R^k$ in the same format. Assume each Frobenius cosine $\gamma_j$ is positive. If the catalyst returns exactly and independently in the conversion
 \[
 X^{\otimes n} \otimes K \ge (Z_1 \otimes \dots \otimes Z_\ell) \otimes K
 \]
-holds, then
+then
 \[
 n\,\bar{H}(X) + \sum_{j=1}^\ell \Delta(S_j)\log(\gamma_j^{-2}) \ge \sum_{j=1}^\ell w(Y_j).
 \]
-\item \emph{(Single-target exponential strong converse.)} Suppose $Y$ is a product of shared labels on $S \subset \R^k$ with $w(Y) > 0$ and $\Delta(S) > 0$. For any sequence of catalytic SLOCC conversions $X^{\otimes n} \otimes K_n \ge Z_n \otimes K_n$ (with $K_n \neq 0$ returned exactly and uncorrelated) targeting $Y^{\otimes m_n}$ at rate $R = m_n/n > \bar{H}(X)/w(Y)$, the overlap decays exponentially in $n$:
-\[
-\gamma(Z_n, Y^{\otimes m_n}) \le 2^{-\frac{n}{2\Delta(S)}\big(R\,w(Y) - \bar{H}(X)\big)}.
-\]
-In particular, any such sequence achieving subexponentially decaying overlap $\gamma_n = 2^{-o(n)}$ obeys
-\[
-\limsup_{n \to \infty} \frac{m_n}{n} \le \frac{\bar{H}(X)}{w(Y)} \le \frac{\cP_k(X)}{w(Y)}.
-\]
+\item \emph{A single target.} Suppose $Y$ is a product of shared labels on $S \subset \R^k$ with $w(Y) > 0$ and $\Delta(S) > 0$. For $n\ge1$ and $m_n\ge1$, let $X^{\otimes n}\otimes K_n\ge Z_n\otimes K_n$ with $K_n$ nonzero and returned exactly and independently. Write $R_n=m_n/n$ and $\gamma_n=\gamma(Z_n,Y^{\otimes m_n})$. For a nonzero output we have
+\begin{equation}\label{eq:finite}
+ \gamma_n\le 2^{-\frac{n}{2\Delta(S)}(R_n w(Y)-\bar H(X))}.
+\end{equation}
+If $\liminf_{n\to\infty} R_n>\bar H(X)/w(Y)$, there is a constant $c>0$ such that $\gamma_n\le 2^{-cn}$ for all sufficiently large $n$. Conversely, if $\gamma_n=2^{-o(n)}$, then
+\begin{equation}\label{eq:rate}
+ \limsup_{n\to\infty} R_n\le\frac{\bar H(X)}{w(Y)}\le\frac{\cP_k(X)}{w(Y)}.
+\end{equation}
+
 \end{enumerate}
 \end{theorem}
 
@@ -121,30 +172,47 @@ Because $K \neq 0$, $\bar{H}(K) \in [0, \infty)$ is finite and cancels from both
 \[
 n\,\bar{H}(X) \ge \sum_{j=1}^\ell \bar{H}(Z_j) \ge \sum_{j=1}^\ell \big(w(Y_j) - \Delta(S_j)\log(\gamma_j^{-2})\big),
 \]
-proving~(1). Setting $\ell = 1$, $Z_1 = Z_n$, and $Y_1 = Y^{\otimes m_n}$ (so $w(Y_1) = m_n w(Y) = n R w(Y)$) gives $\Delta(S)\log(\gamma_n^{-2}) \ge n(R w(Y) - \bar{H}(X))$; dividing by $2\Delta(S) > 0$ yields~(2).
+proving the product-output assertion. For one target, the zero-overlap case of~\eqref{eq:finite} is immediate. Otherwise use $w(Y^{\otimes m_n})=m_n w(Y)$ and the unchanged width of the placement. We obtain
+\[
+ -2\Delta(S)\log\gamma_n\ge n(R_nw(Y)-\bar H(X)).
+\]
+Rearrangement gives~\eqref{eq:finite}. Under the strict lower-limit condition, choose $c>0$ so that $R_nw(Y)-\bar H(X)\ge 2c\Delta(S)$ eventually. A merely positive gap at each $n$ could tend to zero. For subexponential overlap, divide the displayed inequality by $nw(Y)$ and take the upper limit. The penalty per copy tends to zero, and an average of the ordinary values is at most their supremum. This proves~\eqref{eq:rate}.
+
 \end{proof}
 
-\begin{remark}[Essential role of Corollary~8.4 vs.\ Theorem~8.3]
-For a \emph{single} target ($\ell = 1$), one can cancel $K_n$ on each ordinary spectral functional $H$ individually ($n H(X) \ge H(Z_n)$) before taking $\sup_H$, which yields $\cP_k(X)/w(Y)$ directly from~\cite[Theorem~8.3]{ATG26}. By contrast, the \emph{simultaneous multi-target} inequality~(1) for $\ell \ge 2$ genuinely requires the single unified additive functional $\bar{H}$ of~\cite[Corollary~8.4]{ATG26}: applying Theorem~8.3 directly to the product $\bigotimes_{j=1}^\ell Z_j$ would inflate each penalty coefficient $\Delta(S_j)$ to $\Delta(\bigcup_j S_j)$, whereas $\sup_H$ cannot be split additively across distinct targets $Z_1, \dots, Z_\ell$. Note also that~(1) applies to tensor-product outputs $Z_1 \otimes \dots \otimes Z_\ell$, not to arbitrary correlated joint outputs and their marginals.
+\begin{remark}[Why a common functional matters]
+With one target, cancelling the catalyst before taking a supremum already gives the weaker ceiling $\cP_k(X)/w(Y)$ by~\cite[Theorem~8.3]{ATG26}. For several targets, the supremum need not be additive. Testing the whole product would charge every penalty at the width of the union. A common average preserves each individual width. The proof requires a product output and does not address correlated outputs with prescribed marginals.
+
 \end{remark}
 
-\begin{example}[Strict separation beyond all bipartite flattenings and $\aR$]
-On the unit square $S = \{(0,0),(1,0),(1,1),(0,1)\} \subset \R^2$ ($\Delta(S) = 2$), set
+\begin{example}[An asymptotic separation on the square]
+Number the vertices of a unit square $S$ in cyclic order. Its width is $2$. For $d\ge2$, set
 \[
 X = D_{\{1,2\}}(d)\otimes D_{\{3,4\}}(d) + D_{\{1,4\}}(d)\otimes D_{\{2,3\}}(d), \qquad Y = D_{\{1,3\}}(d)\otimes D_{\{2,4\}}(d) \qquad (d \ge 2).
 \]
-Across every bipartition of $\{1,2,3,4\}$, the flattening rank of $X$ is at least that of $Y$, and Strassen's asymptotic tensor rank satisfies $\aR(X) \ge d^2 = \aR(Y)$, so all bipartite flattening and unconstrained asymptotic-rank bounds allow rate $1$. By the sum rule~\cite[(16.2)]{ATG26}, however, $\bar{H}(X) \le \cP_2(X) \le 2\log d + 2$, whereas $w(Y) = 2\sqrt{2}\log d > 0$. Theorem~\ref{thm:slocc} therefore proves that every catalytic approximate SLOCC protocol $X^{\otimes n} \otimes K_n \ge Z_n \otimes K_n$ targeting $Y^{\otimes m_n}$ with subexponentially decaying overlap has asymptotic rate at most
+For each single-site cut, the $d$ rows of $X$ have disjoint nonempty supports, giving rank $d$. For the cuts $12\mid34$ and $14\mid23$, one summand is a permutation matrix and the other is $vv^{\mathsf T}$ with $v$ the vectorized identity. Reordering columns leaves $v$ fixed and gives $I+vv^{\mathsf T}$, with eigenvalues $1$ and $1+d$ over $\R$ or $\C$. Thus these ranks are $d^2$. The remaining cut $13\mid24$ has target rank one. Consequently no flattening excludes rate one, and $\aR(X)\ge d^2=\aR(Y)$ by a full-rank cut and the expansion of $Y$.
+
+The sum rule~\cite[(16.2)]{ATG26} gives $\bar H(X)\le 2\log d+2$. Since $w(Y)=2\sqrt2\log d$, the ceiling in~\eqref{eq:rate} is at most
 \[
-\frac{1}{\sqrt{2}} + \frac{1}{\sqrt{2}\log d} \xrightarrow{d \to \infty} \frac{1}{\sqrt{2}} \approx 0.7071,
+\frac{1}{\sqrt{2}} + \frac{1}{\sqrt{2}\log d} \xrightarrow{d \to \infty} \frac{1}{\sqrt{2}} \approx 0.7071.
 \]
-with exponentially decaying overlap above this threshold for arbitrary nonzero catalysts $K_n$.
+The finite-$d$ bound is strictly below one once $\log d>1+\sqrt2$, equivalently for integer $d\ge6$. For fixed $d$, a uniform positive gap above the displayed ceiling forces exponential decay for arbitrary nonzero catalysts $K_n$.
 \end{example}
 
-\begin{thebibliography}{9}
-\bibitem{ATG26} OpenAI, \emph{Arithmetic tensor geometry}, Preprint, December 9, 2026 (\texttt{github.com/openai/math}).
+
+\phantomsection\pdfbookmark[1]{Scope of the Lean formalization}{scope}\section*{Scope of the Lean formalization}
+The accompanying \modulelink{} contains 17 named theorems and lemmas, checked with Lean and Mathlib 4.36.0. \texttt{monogamy} and \texttt{strongConverse} use one probability measure throughout. The proofs check integration, catalyst cancellation, finite products and the overlap bound. The declarations \texttt{uniformGap}, \texttt{rateCeiling} and \texttt{squareRate} distinguish a uniform exponent from a pointwise rate bound and derive the asymptotic ceiling. The input \texttt{Flats} supplies the measure, integrable ordinary functionals and the simultaneous correlation inequality. Realizing this interface on concrete tensors, including the square geometry, remains external to the development.
+
+\phantomsection\pdfbookmark[1]{Contributions and availability}{credits}\section*{Contributions and availability}
+Gemini 4 Neon developed the original arguments and wrote the first draft. ChatGPT 6.3 Astra prepared the conditional Lean proofs and revised the exposition. These two names identify AI systems under the project's attribution convention. ZOU Yufeng initiated the project, commissioned the formalization and maintains the \paperlink{public repository}, which contains the manuscript, source and verification instructions. This independent manuscript has not undergone peer review.
+
+\begingroup\small\raggedright
+\phantomsection\pdfbookmark[1]{References}{refs}\begin{thebibliography}{99}
+\bibitem{ATG26} OpenAI, \href{https://github.com/openai/math}{\emph{Arithmetic tensor geometry}}, manuscript, 9 December 2026. References to theorem numbers use this version.
 \bibitem{Str88} V.~Strassen, \emph{The asymptotic spectrum of tensors}, J.~Reine Angew.~Math. \textbf{384} (1988), 102--152.
-\bibitem{VC15} P.~Vrana and M.~Christandl, \emph{Asymptotic entanglement transformation between $W$ and GHZ states}, J.~Math.~Phys. \textbf{56} (2015), 022204.
-\bibitem{VC17} P.~Vrana and M.~Christandl, \emph{Entanglement distillation from Greenberger--Horne--Zeilinger shares}, Commun.~Math.~Phys. \textbf{352} (2017), 621--627.
+\bibitem{VC15} P.~Vrana and M.~Christandl, \href{https://arxiv.org/abs/1310.3244}{\emph{Asymptotic entanglement transformation between $W$ and GHZ states}}, J.~Math.~Phys. \textbf{56} (2015), 022204.
+\bibitem{VC17} P.~Vrana and M.~Christandl, \href{https://doi.org/10.1007/s00220-017-2861-6}{\emph{Entanglement distillation from Greenberger--Horne--Zeilinger shares}}, Commun.~Math.~Phys. \textbf{352} (2017), 621--627.
 \end{thebibliography}
+\endgroup
 
 \end{document}
