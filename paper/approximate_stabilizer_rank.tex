@@ -1,0 +1,234 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[a4paper,margin=22mm]{geometry}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{xcolor}
+\usepackage{hyperref}
+
+\definecolor{primary}{RGB}{24,62,115}
+\hypersetup{
+  colorlinks=true,
+  linkcolor=primary,
+  citecolor=primary,
+  urlcolor=primary
+}
+
+\setlength{\parskip}{6pt plus 2pt minus 1pt}
+\setlength{\parindent}{0pt}
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\cP}{\mathcal{P}}
+\newcommand{\cB}{\mathcal{B}}
+\newcommand{\cF}{\mathcal{F}}
+\newcommand{\cH}{\mathcal{H}}
+\newcommand{\sfh}{\mathsf{h}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\Aut}{\operatorname{Aut}}
+\newcommand{\conv}{\operatorname{conv}}
+\newcommand{\GL}{\operatorname{GL}}
+\newcommand{\SWAP}{\mathrm{SWAP}}
+\newcommand{\CNOT}{\mathrm{CNOT}}
+\newcommand{\CCZ}{\mathrm{CCZ}}
+\newcommand{\CSWAP}{\mathrm{CSWAP}}
+\newcommand{\sr}{\operatorname{sr}}
+\newcommand{\bsr}{\underline{\operatorname{sr}}}
+\newcommand{\asr}{\widetilde{\operatorname{sr}}}
+\newcommand{\aR}{\widetilde{R}}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\ket}[1]{\lvert #1 \rangle}
+\newcommand{\bra}[1]{\langle #1 \rvert}
+\newcommand{\ketbra}[2]{\lvert #1 \rangle\langle #2 \rvert}
+\newcommand{\abs}[1]{\lvert #1 \rvert}
+\newcommand{\norm}[1]{\lVert #1 \rVert}
+
+\title{\textbf{Stretched-Exponential Lower Bounds on Approximate Stabilizer Rank\\at Decaying Error Tolerance}}
+\author{Research Note}
+\date{December 13, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We establish an explicit stretched-exponential lower bound on the \emph{approximate} stabilizer rank of $n$ copies of the $T$-magic state $\ket{T} = \frac{1}{\sqrt{2}}(\ket{0} + e^{i\pi/4}\ket{1})$ at a positive, exponentially decaying error tolerance: for all sufficiently large $n$ and every $\delta \le \frac{1}{10}\,2^{-n/14 - O(n/\log n)}$,
+\[
+\chi_\delta(\ket{T}^{\otimes n}) \ge 2^{\Omega(n/\log n)}.
+\]
+Although the allowed error $\delta$ decays exponentially with $n$ (and hence does not resolve the constant-error approximate stabilizer rank problem), $\delta \approx 2^{-0.0714\,n}$ remains exponentially larger than the maximum stabilizer fidelity $\cos(\pi/8)^{2n} \approx 2^{-0.2284\,n}$ of $\ket{T}^{\otimes n}$. The proof combines a non-adaptive parallel Clifford+$T$ injection of the tripartite witness state of Liu and Zhou~\cite{LZ26} with the norm-error planar spectral bound of \emph{Arithmetic tensor geometry}~\cite{ATG26} evaluated at a configuration of vanishing geometric excess ($\chi = 0$).
+\end{abstract}
+
+\section{Introduction}
+
+The \emph{stabilizer rank} $\chi(\ket{\psi})$ of a nonzero $n$-qubit state $\ket{\psi} \in (\C^2)^{\otimes n}$ is the minimum integer $r$ such that $\ket{\psi} = \sum_{j=1}^r c_j \ket{s_j}$ for $n$-qubit stabilizer states $\ket{s_j}$ and scalars $c_j \in \C$. For an error tolerance $\delta \ge 0$, the \emph{$\delta$-approximate stabilizer rank}, introduced by Bravyi and Gosset~\cite{BG16} and Bravyi et al.~\cite{BBC19}, is
+\[
+\chi_\delta(\ket{\psi}) := \min\big\{\chi(\ket{\phi}) : \norm{\ket{\phi} - \ket{\psi}}_2 \le \delta\big\}.
+\]
+Recently, Liu and Zhou~\cite{LZ26} proved an exponential lower bound for \emph{exact} stabilizer rank ($\delta = 0$), establishing $\chi(\ket{T}^{\otimes n}) \ge 2^{\Omega(n)}$ by combining the tripartite stabilizer normal form of Bravyi, Fattal, and Gottesman~\cite{BFG06} with compatible planar spectral functionals~\cite{ESG26}, while explicitly distinguishing the open problem of constant-error ($\delta = \Omega(1)$) approximate stabilizer rank, for which the strongest known lower bounds remain polynomial~\cite{MT24}. Because the set of $n$-qubit stabilizer states is finite, $\lim_{\delta \to 0^+} \chi_\delta(\ket{\psi}) = \chi(\ket{\psi})$ holds trivially; a nontrivial quantitative perturbation bound must therefore hold at an explicit $\delta = \delta(n) > 0$.
+
+In this note, we use the norm-error stability theorem for modular spectral flats from \emph{Arithmetic tensor geometry}~\cite{ATG26} to bridge exact stabilizer rank bounds to a quantitative, stretched-exponential lower bound at an explicit exponentially decaying error tolerance.
+
+\begin{theorem}
+\label{thm:main}
+Let $k = \lceil 6\log_2 n \rceil$ and $m = \lfloor n/(7k) \rfloor$. There exists an absolute constant $n_0$ such that for every integer $n \ge n_0$ and every error tolerance
+\[
+\delta \le \frac{1}{10}\, 2^{-m(k/2 + 1/4)} = \frac{1}{10}\, 2^{-\frac{n}{14} - O(n/\log n)},
+\]
+the approximate stabilizer rank of $\ket{T}^{\otimes n}$ satisfies
+\[
+\chi_\delta(\ket{T}^{\otimes n}) \ge 2^{m/3 - 2} = 2^{\Omega(n / \log n)}.
+\]
+\end{theorem}
+
+\section{Preliminaries from Arithmetic Tensor Geometry}
+
+Throughout, $\log$ denotes $\log_2$ and $\sfh(p, 1-p) = -p\log p - (1-p)\log(1-p)$ is the binary Shannon entropy. For a finite nonempty set $S \subset \R^2$, its normalized Gaussian mean width is $\Delta(S) = \sqrt{2\pi}\,\E_{g\sim N(0,I_2)}\max_{v\in S}\langle g, v\rangle$, which equals $\norm{x-y}_2$ for a pair $S = \{x,y\}$ and half the perimeter of $\conv(S)$ for a convex polygon~\cite[Section~2]{ATG26}.
+
+For a product of shared labels $Y = \bigotimes_{\nu=1}^h D_{P_\nu}(q_\nu)$ on $S \subset \R^2$, where $D_P(q) = \sum_{j=1}^q \bigotimes_{x\in P} e_j$, its geometric value is $w(Y) = \sum_{\nu=1}^h \Delta(P_\nu)\log q_\nu$. An ordinary planar spectral functional $H$ on $\R^2$ over $\C$ has the form $H(T) = \Delta(S)\log \phi_S(T)$ on tensors placed on $S$, where $\phi_S$ is a Strassen spectral point (restriction-monotone semiring homomorphism into $\R_{\ge 0}$ preserving $0$ and $1$). In particular, $H$ is additive on tensor products, monotone under tensor restriction, satisfies $H(D_P(q)) = \Delta(P)\log q$, and obeys the sum rule~\cite[(16.2)]{ATG26}:
+\begin{equation}
+\label{eq:sumrule}
+H\!\left(\sum_{j=1}^r V_j\right) \le \max_{1\le j\le r} H(V_j) + \Delta(S)\log r.
+\end{equation}
+Write $\cP_2(T) = \sup_H H(T)$ over all ordinary planar spectral functionals on $\R^2$ over $\C$. By Theorems~5.8 and~8.1 of~\cite{ATG26} (with $k=2$, $F=\C$, and $G=0$), we have the following unconditional norm-stability bound.
+
+\begin{theorem}[{\cite[Theorems~5.8 and~8.1]{ATG26}}]
+\label{thm:atg81}
+Let $Y = \bigotimes_{\nu=1}^h D_{P_\nu}(q_\nu)$ be a product of shared labels on $S \subset \R^2$ with value $w = w(Y)$, and suppose $Y = Z + L$ for arbitrary complex tensors $Z, L$ of the same format. Set $\epsilon = \norm{L}_F / \norm{Y}_F$, $\alpha = \log(1 + 3\epsilon)$, and $\theta = 1 - \alpha$. If $\theta > 0$, then
+\[
+\theta\big(w - \cP_2(Z)\big) \le \alpha K_L + \Delta(S)\,\sfh(\theta, \alpha), \qquad K_L = \max\{0, \cP_2(L) - w\}.
+\]
+Moreover, $K_L \le \chi(Y)$, where the geometric excess is
+\begin{equation}
+\label{eq:excess}
+\chi(Y) := \min_{o \in \R^2} \sum_{\nu=1}^h (\log q_\nu) \sum_{x \in P_\nu} \norm{x - o}_2 - w.
+\end{equation}
+\end{theorem}
+
+\section{Proof of Theorem~\ref{thm:main}}
+
+We divide the proof into four steps.
+
+\medskip
+\noindent\textbf{Step 1: Non-adaptive parallel Clifford+$T$ injection.}
+Recall the tripartite witness state of~\cite[Section~2]{LZ26} on $4k+1$ qubits partitioned into registers $A = (A_0, A_1)$ ($1 + k$ qubits), $B$ ($k$ qubits), and $C = (C_1, C_2)$ ($2k$ qubits):
+\[
+\ket{\Psi_k} = \frac{1}{2^k\sqrt{2}} \sum_{x, y \in \{0,1\}^k} \big(\ket{0,x}_A \ket{y}_B + \ket{1,y}_A \ket{x}_B\big) \ket{x,y}_C.
+\]
+Starting from the stabilizer state
+\[
+\ket{\Phi_0} = \ket{+}_{A_0} \otimes \left(\frac{\ket{00}+\ket{11}}{\sqrt{2}}\right)_{A_1, C_1}^{\otimes k} \otimes \left(\frac{\ket{00}+\ket{11}}{\sqrt{2}}\right)_{B, C_2}^{\otimes k},
+\]
+applying the $k$ Fredkin gates $\prod_{j=1}^k \CSWAP(A_0; A_{1,j}, B_j)$ produces $\ket{\Psi_k}$ exactly. Each Fredkin gate decomposes as
+\[
+\CSWAP(A_0; A_{1,j}, B_j) = \CNOT_{B_j \to A_{1,j}}\, H_{B_j}\, \CCZ(A_0, A_{1,j}, B_j)\, H_{B_j}\, \CNOT_{B_j \to A_{1,j}}.
+\]
+Because the pairs $(A_{1,j}, B_j)$ are pairwise disjoint and $A_0$ acts only as a $Z$-basis control, all $k$ Clifford layers $H_{B_j}\CNOT_{B_j\to A_{1,j}}$ commute across $j$, and all $k$ gates $\CCZ(A_0, A_{1,j}, B_j)$ are diagonal in the computational basis and hence commute pairwise. For every $x, y, z \in \{0,1\}$, the identity
+\[
+4xyz \equiv x + y + z - (x\oplus y) - (y\oplus z) - (z\oplus x) + (x\oplus y\oplus z) \pmod 8
+\]
+realizes $\CCZ = \mathrm{diag}(e^{i\pi xyz})$ as a product of $7$ commuting $Z$-diagonal gates $T = \mathrm{diag}(1, e^{i\pi/4})$ and $T^\dagger = \mathrm{diag}(1, e^{-i\pi/4})$ acting on linear parities of $(x,y,z)$ (computed and uncomputed reversibly by $\CNOT$ gates).
+
+Each $T$ gate on a parity qubit is injected using one copy of $\ket{T}$ by applying $\CNOT$ from the parity qubit to the $\ket{T}$ ancilla and measuring the ancilla in the $Z$-basis: outcome $0$ applies $T$ (amplitude $1/\sqrt{2}$), while outcome $1$ applies $e^{i\pi/4} T^\dagger = e^{i\pi/4} S^\dagger T$ (amplitude $1/\sqrt{2}$). Each $T^\dagger$ gate is injected identically using $S^\dagger \ket{T}$ (a Clifford image of $\ket{T}$), with outcome $1$ incurring a diagonal Clifford $S$ correction. Because every injected gate and every correction $S, S^\dagger$ is diagonal in the $Z$-basis, all $7km$ injections for $\ket{\Psi_k}^{\otimes m}$ commute and can be executed in parallel. Measuring the remaining $n - 7km$ unused copies of $\ket{T}$ in the $Z$-basis (each yielding $0$ or $1$ with probability $1/2$ up to a known phase), there exist a Clifford unitary $V$ on $(4k+1)m + n$ qubits and, for each $x \in \{0,1\}^n$, a Clifford unitary $W_x$ on $(4k+1)m$ qubits such that
+\[
+V\big(\ket{0}^{\otimes (4k+1)m} \otimes \ket{T}^{\otimes n}\big) = 2^{-n/2} \sum_{x \in \{0,1\}^n} \big(W_x^\dagger \ket{\Psi_k}^{\otimes m}\big) \otimes \ket{x}.
+\]
+Let $\ket{\phi} \in (\C^2)^{\otimes n}$ satisfy $\chi(\ket{\phi}) = r$ and $\norm{\ket{\phi} - \ket{T}^{\otimes n}}_2 \le \delta$, and write $V(\ket{0}^{\otimes (4k+1)m} \otimes \ket{\phi}) = \sum_{x\in\{0,1\}^n} \ket{\psi_x} \otimes \ket{x}$. By unitarity of $V$ and each $W_x$,
+\[
+\sum_{x \in \{0,1\}^n} \norm{W_x \ket{\psi_x} - 2^{-n/2}\ket{\Psi_k}^{\otimes m}}_2^2 = \norm{\ket{\phi} - \ket{T}^{\otimes n}}_2^2 \le \delta^2.
+\]
+Hence there exists an outcome $x^* \in \{0,1\}^n$ such that $\ket{\tilde\Psi} := 2^{n/2} W_{x^*} \ket{\psi_{x^*}}$ satisfies
+\begin{equation}
+\label{eq:tilde-psi}
+\norm{\ket{\tilde\Psi} - \ket{\Psi_k}^{\otimes m}}_2 \le \delta, \qquad \chi(\ket{\tilde\Psi}) \le r,
+\end{equation}
+since Clifford unitaries, stabilizer ancillas, and computational-basis projections map stabilizer states to scalar multiples of stabilizer states.
+
+\medskip
+\noindent\textbf{Step 2: Contraction on $C$ and Frobenius error bound.}
+Consider the reduced operators on $AB \otimes A'B'$ obtained by tracing out $C$:
+\[
+\tilde\rho := \Tr_C(\ketbra{\tilde\Psi}{\tilde\Psi}), \qquad \rho^{\otimes m} := \Tr_C\!\left(\ketbra{\Psi_k}{\Psi_k}^{\otimes m}\right).
+\]
+Expanding in the orthonormal basis $\{\ket{x,y}_C\}_{x,y\in\{0,1\}^k}$ gives
+\[
+\rho = \Tr_C(\ketbra{\Psi_k}{\Psi_k}) = 2^{-(2k+1)}\big(I_{A_0}\otimes I_{A_1 B} + X_{A_0}\otimes \SWAP_{A_1, B}\big).
+\]
+Since $X_{A_0}\otimes\SWAP_{A_1,B}$ is Hermitian and involutory, the eigenvalues of $\rho$ are $2^{-2k}$ and $0$, so the eigenvalues of $\rho^{\otimes m}$ are $2^{-2km}$ and $0$. Viewing $\ket{\Psi_k}^{\otimes m}$ and $\ket{\Delta} := \ket{\tilde\Psi} - \ket{\Psi_k}^{\otimes m}$ as matrices $M_\Psi, M_\Delta$ from $\cH_C$ to $\cH_{AB}$, we have $\rho^{\otimes m} = M_\Psi M_\Psi^\dagger$, whence $\norm{M_\Psi}_{\op} = 2^{-km}$, while $\norm{M_\Delta}_F = \norm{\ket{\Delta}}_2 \le \delta$. From $\tilde\rho - \rho^{\otimes m} = M_\Delta M_\Psi^\dagger + M_\Psi M_\Delta^\dagger + M_\Delta M_\Delta^\dagger$, we obtain
+\begin{equation}
+\label{eq:frob-rho}
+\norm{\tilde\rho - \rho^{\otimes m}}_F \le 2\norm{M_\Delta}_F \norm{M_\Psi}_{\op} + \norm{M_\Delta}_F^2 \le 2\delta \cdot 2^{-km} + \delta^2.
+\end{equation}
+
+\medskip
+\noindent\textbf{Step 3: Applying Theorem~\ref{thm:atg81} at zero geometric excess.}
+Place five points in $\R^2$:
+\[
+C = (0,0), \quad A = (1,0), \quad B = \Big(\frac{1}{2}, \frac{\sqrt{3}}{2}\Big), \quad A' = -A, \quad B' = -B.
+\]
+Then $\{A,B,C\}$ and $\{A',B',C\}$ are unit equilateral triangles ($\Delta(\{A,B,C\}) = \Delta(\{A',B',C\}) = 3/2$), while $S = \{A, B, A', B'\}$ is a rectangle of side lengths $\norm{A-B}_2 = \norm{A'-B'}_2 = 1$ and $\norm{B-A'}_2 = \norm{B'-A}_2 = \sqrt{3}$, so its half-perimeter is $W := \Delta(S) = 1 + \sqrt{3}$.
+
+Define the shared-label target $Y := I_{A_0}\otimes I_{A_1 B}$ placed on $S$, consisting of $k+1$ binary wires on $\{A, A'\}$ (length $2$) and $k$ binary wires on $\{B, B'\}$ (length $2$). Then $w(Y^{\otimes m}) = m(4k+2)$ and $\norm{Y^{\otimes m}}_F = 2^{m(k+1/2)}$. Taking $o = C = (0,0)$ in~\eqref{eq:excess} yields $\norm{A - o}_2 + \norm{A' - o}_2 = 2 = \norm{A - A'}_2$ and $\norm{B - o}_2 + \norm{B' - o}_2 = 2 = \norm{B - B'}_2$, so the geometric excess vanishes identically:
+\[
+\chi(Y^{\otimes m}) = 0 \implies K_L = 0 \quad \text{for every } L \text{ of the same format as } Y^{\otimes m}.
+\]
+Set $R := (I_{A_0}\otimes I_{A_1 B} + X_{A_0}\otimes \SWAP_{A_1,B})^{\otimes m} - Y^{\otimes m}$, so $2^{m(2k+1)}\rho^{\otimes m} = Y^{\otimes m} + R$, and write $Y^{\otimes m} = Z + L$ with
+\[
+Z := 2^{m(2k+1)}\tilde\rho - R, \qquad L := 2^{m(2k+1)}(\rho^{\otimes m} - \tilde\rho).
+\]
+By~\eqref{eq:frob-rho} and $\delta \le \frac{1}{10} 2^{-m(k/2 + 1/4)}$,
+\[
+\epsilon := \frac{\norm{L}_F}{\norm{Y^{\otimes m}}_F} \le 2^{m/2 + 1}\delta + 2^{m(k+1/2)}\delta^2 \le 0.2 \cdot 2^{-m(k/2-1/4)} + 0.01 \le 0.05
+\]
+for all sufficiently large $n$. Hence $\alpha = \log(1 + 3\epsilon) \le \log(1.15) < 0.2017$, $\theta = 1 - \alpha > 0.7983$, and $\sfh(\theta, \alpha)/\theta < 0.9084$. Theorem~\ref{thm:atg81} (with $K_L = 0$) gives $\cP_2(Z) \ge m(4k+2) - 0.9084\,W$. By the definition of $\cP_2(Z) = \sup_H H(Z)$ (taking slack $0.0016\,W > 0$, without invoking compactness), there exists an ordinary planar spectral functional $H = W\log\phi_S$ over $\C$ satisfying $H(Z) \ge m(4k+2) - C_0 W$ with $C_0 := 0.91$, i.e.,
+\begin{equation}
+\label{eq:Z-lb}
+\phi_S(Z) \ge 2^{-C_0}\,\phi_S(Y)^m, \qquad \phi_S(Y) = 2^{(4k+2)/W}.
+\end{equation}
+
+\medskip
+\noindent\textbf{Step 4: Isolating $\tilde\rho$ and comparing with the stabilizer upper bound.}
+On $S$, the operator $X_{A_0}\otimes\SWAP_{A_1,B}$ consists of one binary wire on $\{A, A'\}$ (length $2$, composed with the local unitary $X_{A_0}$) and $k$ binary wires each on $\{A, B'\}$ and $\{B, A'\}$ (length $\sqrt{3}$ each). Thus $H(X_{A_0}\otimes\SWAP_{A_1,B}) = 2 + 2k\sqrt{3}$, giving $\phi_S(X_{A_0}\otimes\SWAP_{A_1,B}) = \eta_k\,\phi_S(Y)$ with $\eta_k := 2^{-2k(2-\sqrt{3})/W} = 2^{-(3\sqrt{3}-5)k}$. Expanding $R$ over nonempty $T \subseteq [m]$ and using subadditivity and multiplicativity of $\phi_S$,
+\[
+\phi_S(R) \le \sum_{\emptyset \neq T \subseteq [m]} \phi_S(Y)^{m-\abs{T}}\big(\eta_k\,\phi_S(Y)\big)^{\abs{T}} = \phi_S(Y)^m\big((1+\eta_k)^m - 1\big).
+\]
+Since $3\sqrt{3} - 5 > 0.196$ and $k = \lceil 6\log n \rceil$, we have $\eta_k \le n^{-1.176}$ and $m\eta_k \to 0$ as $n \to \infty$, so $(1+\eta_k)^m - 1 \le \frac{1}{2} 2^{-C_0}$ for all $n \ge n_0$. From $Z = 2^{m(2k+1)}\tilde\rho + (-R)$ and subadditivity/scale-invariance of $\phi_S$, we obtain $\phi_S(\tilde\rho) \ge \phi_S(Z) - \phi_S(R) \ge \frac{1}{2}2^{-C_0}\phi_S(Y)^m$, i.e.,
+\begin{equation}
+\label{eq:rho-lb}
+H(\tilde\rho) \ge m(4k+2) - W(C_0 + 1).
+\end{equation}
+
+Conversely, $\tilde\rho = \Tr_C(\ketbra{\tilde\Psi}{\tilde\Psi})$ is obtained by placing $\ket{\tilde\Psi}$ on $\{A,B,C\}$ and $\ket{\tilde\Psi}^*$ on $\{A',B',C\}$, taking their tensor product, and contracting the $C$ registers locally at $C$. By restriction monotonicity and additivity, $H(\tilde\rho) \le H(\ket{\tilde\Psi}_{ABC}) + H(\ket{\tilde\Psi}^*_{A'B'C})$. By the Bravyi--Fattal--Gottesman tripartite stabilizer normal form~\cite{BFG06}, every stabilizer state $\ket{s}$ on $(n_A, n_B, n_C)$ qubits is local-Clifford equivalent to a product of single-qubit states, $e_{AB}, e_{BC}, e_{CA}$ EPR pairs, and $g$ tripartite GHZ states obeying $e_{AB}+e_{CA}+g \le n_A$, $e_{AB}+e_{BC}+g \le n_B$, and $e_{BC}+e_{CA}+g \le n_C$. Summing and dividing by $2$ gives
+\[
+H(\ket{s}_{ABC}) = e_{AB} + e_{BC} + e_{CA} + \frac{3}{2}g \le \frac{1}{2}(n_A + n_B + n_C) = \frac{1}{2}m(4k+1).
+\]
+Since $\chi(\ket{\tilde\Psi}) = \chi(\ket{\tilde\Psi}^*) \le r$ and $\Delta(\{A,B,C\}) = \Delta(\{A',B',C\}) = 3/2$, the sum rule~\eqref{eq:sumrule} yields $H(\tilde\rho) \le m(4k+1) + 3\log r$. Combining with~\eqref{eq:rho-lb} gives $3\log r \ge m - W(C_0 + 1) > m - 5.22$, hence $r \ge 2^{m/3 - 2} = 2^{\Omega(n/\log n)}$. \qed
+
+\begin{thebibliography}{9}
+\bibitem{ATG26} OpenAI, \emph{Arithmetic tensor geometry}, Preprint, December 9, 2026 (\texttt{github.com/openai/math}).
+\bibitem{ESG26} OpenAI, \emph{Euclidean geometry in the asymptotic spectrum of tensors}, Preprint, November 24, 2026 (\texttt{github.com/openai/math}).
+\bibitem{BBC19} S.~Bravyi, D.~Browne, P.~Calpin, E.~Campbell, D.~Gosset, and M.~Howard, \emph{Simulation of quantum circuits by low-rank stabilizer decompositions}, Quantum \textbf{3} (2019), 181.
+\bibitem{BFG06} S.~Bravyi, D.~Fattal, and D.~Gottesman, \emph{GHZ extraction yield for multipartite stabilizer states}, J.~Math.~Phys. \textbf{47} (2006), 062106.
+\bibitem{BG16} S.~Bravyi and D.~Gosset, \emph{Improved classical simulation of quantum circuits dominated by Clifford gates}, Phys.~Rev.~Lett. \textbf{116} (2016), 250501.
+\bibitem{LZ26} Y.~Liu and H.~Zhou, \emph{Exponential lower bounds on exact stabilizer rank of magic states}, arXiv:2612.02236v1, December 1, 2026.
+\bibitem{MT24} S.~Mehraban and M.~Tahmasbi, \emph{Quadratic lower bounds on the approximate stabilizer rank: a probabilistic approach}, Proc.~STOC 2024.
+\end{thebibliography}
+
+\end{document}

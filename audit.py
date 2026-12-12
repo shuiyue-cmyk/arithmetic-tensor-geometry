@@ -23,4 +23,3 @@ for name in names:
     if not m or (m[1] and set(re.split(r",\s*", m[1])) - allowed):
         sys.exit(f"Missing or unexpected dependency report for {name}")
 print(f"Verified {len(names)} declarations.")
-

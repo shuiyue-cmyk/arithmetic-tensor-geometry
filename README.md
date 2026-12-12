@@ -1,5 +1,7 @@
 # Stretched-Exponential Lower Bounds on Approximate Stabilizer Rank at Decaying Error Tolerance
 
+[Read the paper](paper/approximate_stabilizer_rank.pdf) · [LaTeX source](paper/approximate_stabilizer_rank.tex) · [Lean proofs](Stabilizer.lean)
+
 **Conditional Lean 4 formalization · Paper 01 of 4.**
 
 For $k=\lceil6\log_2 n\rceil$, $m=\lfloor n/(7k)\rfloor$, the conclusion of `approximateRank` is
@@ -35,4 +37,3 @@ The [source](Stabilizer.lean) includes `#print axioms` for every named lemma and
 ## Provenance
 
 Independent formalization of the research note *Stretched-Exponential Lower Bounds on Approximate Stabilizer Rank at Decaying Error Tolerance* (13 December 2026), supplied as a Gemini 4 Neon draft. The theorem numbering for OpenAI, *Arithmetic tensor geometry* (ATG), follows the supplied 9 December 2026 manuscript. See the [OpenAI mathematics collection](https://github.com/openai/math). This project does not import an upstream Lean proof of ATG.
-
