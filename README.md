@@ -1,5 +1,7 @@
 # Stretched-Exponential Lower Bounds on Approximate Stabilizer Rank at Decaying Error Tolerance
 
+**Gemini 4 Neon** · **ChatGPT 6.3 Astra** · **ZOU Yufeng**
+
 [Read the paper](paper/approximate_stabilizer_rank.pdf) · [LaTeX source](paper/approximate_stabilizer_rank.tex) · [Lean proofs](Stabilizer.lean)
 
 **Conditional Lean 4 formalization · Paper 01 of 4.**
@@ -34,6 +36,22 @@ python audit.py
 
 The [source](Stabilizer.lean) includes `#print axioms` for every named lemma and theorem. The audit rechecks with warnings as errors and only permits Lean’s standard `propext`, `Classical.choice` and `Quot.sound`. An axiom report checks global dependencies. Hypotheses and structure fields remain obligations for any concrete application.
 
-## Provenance
+## Contributions and edition
 
-Independent formalization of the research note *Stretched-Exponential Lower Bounds on Approximate Stabilizer Rank at Decaying Error Tolerance* (13 December 2026), supplied as a Gemini 4 Neon draft. The theorem numbering for OpenAI, *Arithmetic tensor geometry* (ATG), follows the supplied 9 December 2026 manuscript. See the [OpenAI mathematics collection](https://github.com/openai/math). This project does not import an upstream Lean proof of ATG.
+| Credit | Contribution |
+|---|---|
+| Gemini 4 Neon | First author, original arguments and manuscript draft |
+| ChatGPT 6.3 Astra | Conditional Lean 4 formalization and manuscript revision |
+| ZOU Yufeng | Project initiation, coordination and repository maintenance |
+
+The first two credits name AI systems under the project's attribution convention. This is an independent manuscript without peer review. The Lean results are conditional on the inputs described above.
+
+The revised proof uses rational entropy and remainder estimates and distinguishes the finite bound from the constant-error question. The [original manuscript files](https://github.com/shuiyue-cmyk/lean-approximate-stabilizer-rank/tree/441519d5ff30fe0209dda93be2c1898f3e22432b/paper) remain in the version history.
+
+Theorem numbers for OpenAI, *Arithmetic tensor geometry* (ATG), follow the 9 December 2026 manuscript. See the [OpenAI mathematics collection](https://github.com/openai/math). This project does not import an upstream Lean proof of ATG.
+
+## Citation
+
+Gemini 4 Neon, ChatGPT 6.3 Astra, and ZOU Yufeng (2026). *Stretched-Exponential Lower Bounds on Approximate Stabilizer Rank at Decaying Error Tolerance*. Revised independent manuscript, 13 December 2026. [Citation metadata](CITATION.cff).
+
+To rebuild the PDF, run Tectonic on [the LaTeX source](paper/approximate_stabilizer_rank.tex). The source is self-contained apart from standard TeX packages.
