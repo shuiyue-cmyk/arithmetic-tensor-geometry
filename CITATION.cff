@@ -1,6 +1,6 @@
 cff-version: 1.2.0
-message: Cite the individual manuscript using the citation file in its paper directory, or use this record for the collection.
-  The first two credits identify AI systems.
+message: Cite the individual manuscript using the citation file in its paper directory, or use this record for the
+  collection. The first two credits identify AI systems.
 title: Studies in Arithmetic Tensor Geometry
 authors:
 - name: Gemini 4 Neon
@@ -19,5 +19,5 @@ preferred-citation:
     given-names: Yufeng
   year: 2026
   url: https://github.com/shuiyue-cmyk/arithmetic-tensor-geometry
-  notes: Independent collection of four manuscripts and conditional Lean 4 proofs. Gemini 4 Neon and ChatGPT 6.3 Astra are
-    AI system credits. ZOU Yufeng initiated and maintains the project.
+  notes: Independent collection of seven manuscripts and conditional Lean 4 proofs. Gemini 4 Neon and ChatGPT 6.3
+    Astra are AI system credits. ZOU Yufeng initiated and maintains the project.

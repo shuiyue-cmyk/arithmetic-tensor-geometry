@@ -4,7 +4,7 @@
 
 [Collection](../../README.md) · [Read the paper](matroid_exterior_power_rank.pdf) · [LaTeX source](matroid_exterior_power_rank.tex) · [Lean proofs](../../lean/Sectors.lean)
 
-**Conditional Lean 4 formalization · Paper 04 of 4.**
+**Conditional Lean 4 formalization · Paper 04.**
 
 This development separates the convex duality argument from the finite group and spectral estimates. The two routes use distinct interfaces, as the balanced-sector argument does not need duality.
 

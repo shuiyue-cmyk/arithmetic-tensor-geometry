@@ -2,7 +2,15 @@
 
 [Collection home](README.md)
 
-## 13 December 2026
+## 13 December 2026 · Papers 05–07
+
+The second batch adds three manuscripts, eight Lean modules and 94 checked declarations. The [catalogue](CONTENTS.md) links to each updated proof map.
+
+* Paper 05 uses a direct coefficient decomposition and position-dependent projection. It distinguishes a sufficient inverse denominator from the minimal one.
+* Paper 06 specifies which graph may depend on the cut, refines private measurement branches and gives a no-edge example.
+* Paper 07 states the admissible height window and keeps certificate bounds uniform in the finite-prime argument.
+
+## 13 December 2026 · Papers 01–04
 
 The four revised manuscripts and proofs were consolidated into one repository. The same Lean sources now share a build and an audit. The PDF links and citation metadata point to this collection. All original commits remain reachable from the main branch.
 

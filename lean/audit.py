@@ -1,4 +1,4 @@
-"""Check the four Lean modules and audit all explicitly named theorems and lemmas."""
+"""Check all Lean modules and audit all explicitly named theorems and lemmas."""
 from pathlib import Path
 import argparse
 import re
@@ -6,7 +6,8 @@ import subprocess
 import sys
 
 ROOT = Path(__file__).resolve().parent
-MODULES = ("Stabilizer", "Rigidity", "Catalysis", "Sectors")
+MODULES = ("Stabilizer", "Rigidity", "Catalysis", "Sectors",
+           "Central", "Arc", "Robust", "Blocks", "Dyadic", "Networks", "Certificates", "Transfer")
 ALLOWED = {"propext", "Classical.choice", "Quot.sound"}
 
 
@@ -38,7 +39,7 @@ def audit(module):
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("module", nargs="?", choices=MODULES, help="default: all four modules")
+    parser.add_argument("module", nargs="?", choices=MODULES, help="default: all modules")
     module = parser.parse_args().module
     if not module:
         files = {p.stem for p in ROOT.glob("*.lean")}

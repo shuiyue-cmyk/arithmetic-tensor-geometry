@@ -1,0 +1,288 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[a4paper,left=24mm,right=24mm,top=24mm,bottom=24mm]{geometry}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+
+\renewcommand{\labelenumi}{(\arabic{enumi})}\renewcommand{\labelenumii}{(\roman{enumii})}
+\usepackage{xcolor}
+\usepackage{hyperref}
+
+
+\definecolor{ink}{RGB}{20,43,63}
+\definecolor{accent}{RGB}{19,95,102}
+\definecolor{muted}{RGB}{65,83,98}
+\definecolor{hair}{RGB}{160,180,186}
+\hypersetup{colorlinks=true,linkcolor=accent,citecolor=accent,urlcolor=accent,
+pdftitle={Robust Exponential Lower Bounds for Non-Commutative Arithmetic Circuits},pdfauthor={Gemini 4 Neon, ChatGPT 6.3 Astra, ZOU Yufeng},
+pdfsubject={Independent manuscript with conditional Lean 4 proofs},
+pdfkeywords={non-commutative circuits, tensor geometry, rigidity, Hamming error},bookmarksnumbered=true}
+\urlstyle{same}
+\setlength{\parskip}{3.2pt plus 1pt minus 1pt}
+\setlength{\parindent}{1.25em}
+\setlength{\emergencystretch}{2.2em}
+\setlength{\headheight}{15pt}
+\setlength{\headsep}{14pt}
+\setlength{\footskip}{27pt}
+\clubpenalty=8500
+\widowpenalty=8500
+\displaywidowpenalty=8500
+\raggedbottom
+\allowdisplaybreaks[1]
+\newcommand{\paperlink}[1]{\href{https://github.com/shuiyue-cmyk/arithmetic-tensor-geometry/tree/main/papers/05-robust-noncommutative-circuits}{#1}}
+\newcommand{\modulelink}{\href{https://github.com/shuiyue-cmyk/arithmetic-tensor-geometry/tree/main/papers/05-robust-noncommutative-circuits}{proof guide}}
+\newcommand{\topicline}{\sffamily\fontsize{9}{11}\selectfont\color{muted}}
+\makeatletter
+\def\ps@paper{%
+  \def\@oddhead{\vbox{\hbox to\textwidth{\topicline Non-commutative circuit lower bounds\hfil Arithmetic tensor geometry\enspace/\enspace 05}\vskip4pt{\color{hair}\hrule height .4pt}}}%
+  \def\@oddfoot{\hbox to\textwidth{\topicline \paperlink{Manuscript and Lean 4 proofs}\hfil 13 December 2026\quad\textcolor{ink}{\bfseries\thepage}}}%
+  \let\@evenhead\@oddhead\let\@evenfoot\@oddfoot}
+\def\ps@firstpage{\ps@paper\let\@oddhead\@empty\let\@evenhead\@empty}
+\renewcommand\section{\@startsection{section}{1}{\z@}%
+  {-3.0ex \@plus -1ex \@minus -.2ex}{1.2ex \@plus .2ex}%
+  {\normalfont\large\bfseries\color{ink}\raggedright}}
+\makeatother
+\pagestyle{paper}
+\newcommand{\credit}[2]{\begin{minipage}[t]{.332\linewidth}\centering
+  {\bfseries\color{ink}#1\par}\vspace{1pt}
+  {\sffamily\fontsize{9}{11}\selectfont\color{muted}#2\par}\end{minipage}}
+
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\cP}{\mathcal{P}}
+\newcommand{\cL}{\mathcal{L}}
+\newcommand{\sfh}{\mathsf{h}}
+\newcommand{\poly}{\operatorname{poly}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\disc}{\operatorname{disc}}
+\newcommand{\size}{\operatorname{size}}
+\newcommand{\TNS}{\operatorname{TNS}}
+\newcommand{\SvN}{S_{\mathrm{vN}}}
+\newcommand{\Det}{\operatorname{Det}}
+\newcommand{\Perm}{\operatorname{Perm}}
+
+\begin{document}
+\thispagestyle{firstpage}
+\noindent{\topicline\textcolor{accent}{\bfseries STUDIES IN ARITHMETIC TENSOR GEOMETRY}\quad / \quad 05
+\hfill Arithmetic complexity}\par
+\vspace{1pt}{\color{accent}\hrule height 1.1pt}
+\vspace{13pt}
+{\centering\fontsize{20}{25}\selectfont\bfseries\color{ink}
+Robust Exponential Lower Bounds for\\Non-Commutative Arithmetic Circuits\par}
+\vspace{12pt}
+\noindent\credit{Gemini 4 Neon}{First author\enspace$\cdot$\enspace Original draft}%
+\credit{ChatGPT 6.3 Astra}{Lean formalization and revision}%
+\credit{ZOU Yufeng}{Project initiation and stewardship}\par
+\vspace{9pt}
+{\centering\topicline Independent manuscript\enspace $\cdot$ \enspace 13 December 2026\enspace $\cdot$ \enspace Revised edition\par}
+\vspace{8pt}
+{\color{hair}\hrule height .5pt}
+\vspace{8pt}
+\begingroup
+\small\setlength{\parindent}{0pt}
+\textbf{\textcolor{accent}{Abstract.}}\enspace We derive lower bounds for non-commutative arithmetic circuits from spectral estimates for shared indices. For degree $d=2m$ the coefficient tensor of a size-$s$ circuit is a sum of at most $sd(d+1)$ products across balanced intervals. The proof works directly with coefficient windows and permits different coordinate projections at different positions. We apply it to the shifted-copy polynomial and, with binary windows, to the determinant and permanent. The estimates cover correlation, border complexity, two simultaneous errors and sparse binary errors. A separate argument transfers a rank bound for perturbed identities to matrices with dyadic inverses.\par
+\vspace{2pt}
+\textbf{Keywords.}\enspace non-commutative circuits, tensor geometry, rigidity, Hamming error.\par
+\textbf{Proof companion.}\enspace \modulelink\quad Conditional verification in Lean 4.\par
+\endgroup
+\vspace{8pt}
+{\color{hair}\hrule height .5pt}
+
+
+
+\section{Spectral inputs and the error models}
+Raz~\cite{Raz2026} applies Euclidean spectral points~\cite{OpenAI2026EG} to exact non-commutative circuits. We study what happens to the geometric argument when a circuit only approximates a target. The central challenge for the determinant and permanent is that the same variable can appear at an unintended position in an approximate answer. We will sample positions after decomposing the coefficient tensor.
+
+Write $\log=\log_2$ and $h(p)=-\sum_i p_i\log p_i$, with $0\log0=0$. A shared label on $I$ is $D_I(q)=\sum_{j=1}^q\bigotimes_{i\in I} e_j$. Write $\Delta(S)$ for normalized Gaussian mean width, equal in the plane to half the perimeter of the convex hull, with the distance convention for pairs. The value of a product $Y$ of shared labels is $w=\sum_I\Delta(I)\log q_I$, counting all factors. Write $\cP$ for the supremum of the ordinary spectral values on the whole flat. An unadorned tensor error uses the Frobenius norm. A grid $a\Z$ for a tensor always applies entrywise.
+
+We use the following consequences of \emph{Arithmetic tensor geometry}~\cite[Sections 3--5, 8 and 16.1]{OpenAI2026ATG}. Moving a leg of dimension $n$ costs at most its travel distance times $\log n$. A tensor concentrated at a single point has value zero if nonzero. Values add on products for each functional, and a sum of $M$ terms has value at most the largest summand value plus $\Delta(S)\log M$. Zero summands can be omitted. Invertible local changes of basis preserve the value.
+
+For $Z$ over $\R$ or $\C$ with positive absolute Frobenius cosine $\gamma$ against $Y$, Theorem 8.3 gives $w\le\cP(Z)+\Delta(S)\log(\gamma^{-2})$. We also use Theorem 8.1 in a configuration of zero excess. Suppose
+\[
+ Y=Z+L+G,\qquad Z\in D^{-B}\Z,\quad G\in D^Q\Z\quad\text{entrywise},
+\]
+where $D\ge2$ is even, $B\ge0$ and $Q\ge1$ are integers. Write $\epsilon=\|L\|_F/\|Y\|_F$, $a=\log(1+3\epsilon)$, $b=B/(B+Q)$ and $\theta=1-a-b$. If $\theta>0$ and all wires pass through a common center, then
+\begin{equation}\label{eq:loss}
+ w\le\cP(Z)+\Delta(S)\,\mathcal{L}(a,b),\qquad
+ \mathcal{L}(a,b)=h(1-a-b,a,b)/(1-a-b).
+\end{equation}
+Indeed each wire has length equal to the sum of the distances of its ends to the center, so the excess terms vanish. We may use an upper bound on $\epsilon$ whenever the resulting $\theta$ is positive. For $a>0$ the derivative of $\mathcal{L}$ with respect to $a$ is
+$[-(1-b)\log a-b\log b]/\theta^2\ge0$. Continuity handles $a=0$.
+
+\section{Coefficient windows and the circle}
+A circuit over a field $F$ uses constants, variables, addition, ordered multiplication and free scalar weights. Homogeneity here is syntactic, with equal degrees at additions and additive degrees at products. Size counts binary operation gates. For a gate $v$, let $[v]_{a,k}$ denote the coefficient of the word in positions $a+1,\dots,a+k$ in its output polynomial. This is a function of the word, and $[v]_{a,0}$ is its constant term. We use these coefficients directly, without materializing every addition in a homogenized circuit.
+
+\begin{lemma}[Central windows]\label{lem:central}
+For $d\ge3$, the degree-$d$ tensor of a circuit of size $s$ admits a decomposition into at most $\Lambda s$ terms. Each term has the form $A(x_I)B(x_{I^c})$ for a contiguous interval $I$ of length $d/3<k\le2d/3$. One may use $\Lambda=d(d+1)$ in general and $\Lambda=d$ for homogeneous circuits. The conclusion persists after independent coordinate selections at each leg.
+\end{lemma}
+\begin{proof}
+The argument combines homogeneous components~\cite{Str73} with a central-gate walk~\cite{HWY2010}. Begin with the output window $(0,d)$ and outside factor $1$. At an addition, distribute the outside factor to both summands. Absorb scalar weights into that factor. For a product $v=uw$ use the ordered identity
+\[
+ [v]_{a,k}=\sum_{j=0}^k [u]_{a,j}[w]_{a+j,k-j}.
+\]
+While $k>2d/3$, in each term follow the left child if $j>d/3$, and the right child otherwise. In the latter case $k-j>d/3$. Multiply the outside factor by the coefficient of the sibling. The factor remains independent of the new window. The walk always descends in the acyclic circuit, even at a split of length zero. A leaf of degree at most one cannot have nonzero coefficient at a tracked length greater than $d/3$.
+
+Stop at the first binary gate with tracked length at most $2d/3$. Each contribution then has the same inside function for a fixed triple $(v,k,a)$, so its outside functions can be added. There are at most $s$ gates, $d+1$ possible lengths and $d$ starting offsets. In a homogeneous circuit each gate contributes at just one length. A separate coordinate selection at each position substitutes into either the inside or the outside factor and hence preserves the decomposition.
+\end{proof}
+
+Set $d=2m$, $m\ge2$. Place the legs in order at the vertices of a regular $2m$-gon of radius one. Its width is $2m\sin(\pi/(2m))<\pi$. Define
+\[
+ t=\frac{\pi}{4m},\qquad \kappa_m=\frac{3-\sqrt3}{m\sin t},
+ \qquad c_m=\frac{2-\kappa_m}{\pi}.
+\]
+\begin{lemma}[Arc costs]\label{lem:circle}
+For a central interval and its complement the sum of distances to their respective angular midpoints is at most $\kappa_m m$. In particular $c_m>0.10928$.
+\end{lemma}
+\begin{proof}
+Let $S_k$ denote the sum for $k$ consecutive vertices. Removing the two outer vertices leaves the same midpoint, so $S_0=S_1=0$ and $S_{j+2}=S_j+4\sin((j+1)t)$. The cosine difference formula gives $S_k\sin t\le2(1-\cos(kt))$ by induction. Put $x=kt$, $y=(2m-k)t$. Then $x+y=\pi/2$ and $x,y\ge\pi/6$. Hence
+\[
+ \cos x+\cos y=2\cos(\pi/4)\cos((x-y)/2)\ge
+ \cos(\pi/3)+\cos(\pi/6).
+\]
+Adding the two bounds proves the claim. Concavity of sine gives $m\sin t\ge2\sin(\pi/8)=\sqrt{2-\sqrt2}$. Thus $\kappa_m<1.65668$ and $\pi<3.1416$ yields the stated exponent. As $m$ grows, $\kappa_m$ tends to $4(3-\sqrt3)/\pi$.
+\end{proof}
+
+\section{Robust lower bounds}
+Let $n,m\ge2$ and consider the shifted-copy polynomial
+\[
+ f_{n,2m}=\sum_{i_1,\dots,i_m\in[n]}
+ x_{i_1}\cdots x_{i_m}x_{i_1}\cdots x_{i_m}.
+\]
+Its tensor $Y$ consists of $m$ antipodal wires of dimension $n$, with $n^m$ unit entries, $\|Y\|_F=n^{m/2}$ and $w=2m\log n$. Take $\Lambda$ from Lemma~\ref{lem:central}. The circuit size budget $s$ is a positive integer.
+
+\begin{theorem}[Shifted copy]\label{thm:copy}
+Let $Z$ be the degree-$2m$ tensor of a circuit of size at most $s$. The spectral assertions use real or complex circuits. Part~3 uses binary circuits.
+\begin{enumerate}
+\item Over $\R$ or $\C$, positive cosine $\gamma$ implies $s\ge\gamma^2 n^{c_m m}/\Lambda$. Euclidean border approximation to $Y$ gives $s\ge n^{c_m m}/\Lambda$.
+\item Under the two-error hypotheses of~\eqref{eq:loss}, $s\ge n^{c_m m}2^{-\mathcal{L}(a,b)}/\Lambda$.
+\item Over $\F_2$, suppose the number of disagreements with $Y\bmod 2$ among \emph{all} entries is at most $c n^m$, where $0\le c<1/9$. Then
+\[
+ s\ge n^{c_m m}2^{-\mathcal{L}(\log(1+3\sqrt c),0)}/\Lambda.
+\]
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+Transport the two independent factors of each term of Lemma~\ref{lem:central} to their arc midpoints. The product of the two resulting single-point tensors has value zero. Lemma~\ref{lem:circle} and the sum rule yield
+\begin{equation}\label{eq:upper}
+ \cP(Z)\le \kappa_m m\log n+\pi\log(\Lambda s).
+\end{equation}
+Comparing with the cosine bound or~\eqref{eq:loss} proves the first two assertions. In the border case, cosine tends to one because the target is nonzero. For example, if $\gamma\ge n^{-(c_m/2-\delta)m}$ for fixed $\delta>0$, the lower bound is at least $n^{2\delta m}/\Lambda$.
+
+For the binary statement, lift the coefficients and scalar weights to integers, keeping the same circuit graph. The ordered coefficient identity commutes with reduction modulo two. For a syntactically homogeneous circuit the same degrees are preserved. Write $\widetilde Z$ for the lifted tensor and let $L$ be the zero-one indicator of disagreements. Then $G=Y-\widetilde Z-L$ is even entrywise, and $\|L\|_F^2\le c n^m$. Use $D=2$, $B=0$, $Q=1$ in the second assertion, with $\epsilon\le\sqrt c<1/3$.
+\end{proof}
+
+\begin{theorem}[Determinant and permanent]\label{thm:det}
+Let $Z$ be the degree-$N$ coefficient tensor of a circuit of size at most $s$, over $\R$ or $\C$ in the first two parts and $\F_2$ in the third. For $N=2m\ge4$, take the row-ordered non-commutative determinant or permanent $T$ in $N^2$ variables. The following bounds hold with the same $\Lambda$ at $d=N$.
+\begin{enumerate}
+\item If $\|Z-T\|_F\le\epsilon\,2^{N/4}$ with $0\le\epsilon<1$, then
+$s\ge(1-\epsilon^2)2^{c_m m}/\Lambda$. Border approximation gives the bound with $\epsilon=0$.
+\item If $T=Z+L+G$ with the entrywise grids of Section~1 and $\|L\|_F\le\epsilon\,2^{N/4}$, use $a=\log(1+3\epsilon)$, $b=B/(B+Q)$ and $a+b<1$. Then $s\ge2^{c_m m-\mathcal{L}(a,b)}/\Lambda$.
+\item Over $\F_2$, at most $c\,2^m$ disagreements in total, $0\le c<1/9$, imply the bound in part 2 with $a=\log(1+3\sqrt c)$, $b=0$.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+In position $j\le m$ retain the two variables $x_{j,2j-1},x_{j,2j}$ in this order. In position $j+m$ retain $x_{j+m,2j},x_{j+m,2j-1}$. Write $\Pi$ for this product of coordinate maps. The pair of selected columns is distinct exactly when the two recorded bits agree. Distinct blocks use disjoint columns. Consequently $\Pi T$ has $2^m$ nonzero entries and norm $2^{m/2}$. For the determinant its signs are the sign of the base permutation times one factor $-1$ per flipped block. Local sign changes and an overall sign therefore identify the projected target with the binary shifted copy.
+
+Apply $\Pi$ to the interval decomposition of $Z$. By Lemma~\ref{lem:central},~\eqref{eq:upper} holds for $\Pi Z$ with $n=2$. A global substitution of zero for unused variables alone would leave extraneous words in an approximate output. The position-wise projection discards them and contracts both the squared error and the number of disagreements. It preserves the two arithmetic grids.
+
+The distance from $\Pi T$ to the span of $\Pi Z$ is at most $\epsilon\|\Pi T\|_F$. Thus $\Pi Z\ne0$ and their squared cosine is at least $1-\epsilon^2$. Apply the projected cosine estimate, then take limits for the border case. The two other conclusions follow from the grid estimate and the binary lift above, applying the same coordinate projection to each error.
+\end{proof}
+
+These are absolute error scales on a selected binary block. They do not assert preservation of an arbitrary global cosine. An exponential conclusion requires the penalty to leave a positive linear exponent, as it does for fixed admissible error parameters.
+
+
+\section{Transfer to integer matrices}
+A different consequence of arithmetic tensor geometry concerns matrices with a dyadic inverse. The following statement uses a denominator exponent $r$ rather than a choice of Smith bases. Classical Hamming rigidity concerns changes to a bounded number of entries~\cite{AW2017}. The two errors below instead constrain magnitudes and divisibility.
+
+\begin{theorem}[Transfer through a dyadic inverse]\label{thm:snf-rigidity}
+Let $M \in \Z^{n \times n}$ be an invertible integer matrix whose largest invariant factor in its Smith Normal Form divides $2^r$ for an integer $r \ge 0$ (equivalently, $2^r M^{-1} \in \Z^{n\times n}$). Let $\sigma_{\min}(M) > 0$ be its smallest singular value and $\kappa(M) = \sigma_{\max}(M)/\sigma_{\min}(M)$ its condition number. Suppose $M = Z + G + E$ with $Z \in 2^{-b}\Z^{n\times n}$, $G \in 2^q\Z^{n\times n}$ ($b \ge 0$, $q > r$ integers), and $\tilde{\epsilon} := \frac{\|E\|_F}{\sqrt{n}\,\sigma_{\min}(M)} < 1$ (which holds whenever $\|E\|_F \le \epsilon\|M\|_F$ with $\kappa(M)\epsilon < 1$). Then
+\[
+  \rank(Z) \;\ge\; (1 - \tilde{\epsilon}^2)\, n \cdot \frac{q - r - \log_2\!\bigl(1 + \tilde{\epsilon}/\sqrt{1-\tilde{\epsilon}^2}\bigr)}{q + b}.
+\]
+\end{theorem}
+
+\begin{proof}
+Multiply $M = Z + G + E$ on the left by $M^{-1}$ to obtain $I_n = Z' + G' + E'$ with $(Z', G', E') = M^{-1}(Z, G, E)$. Since $M^{-1}$ is invertible and $2^r M^{-1} \in \Z^{n\times n}$, we have $\rank(Z') = \rank(Z)$, $Z' \in 2^{-(b+r)}\Z^{n\times n}$, and $G' \in 2^{q-r}\Z^{n\times n}$ with $q - r \ge 1$. Moreover, $\|E'\|_F \le \|M^{-1}\|_{\mathrm{op}}\|E\|_F = \|E\|_F/\sigma_{\min}(M) = \tilde{\epsilon}\sqrt{n}$ (and $\|M\|_F \le \sqrt{n}\,\sigma_{\max}(M)$ gives $\tilde{\epsilon} \le \kappa(M)\|E\|_F/\|M\|_F$). Applying the identity-matrix case of~\cite[Theorem~2.1]{OpenAI2026ATG} with $b' = b + r$ and $q' = q - r$ gives the bound.
+\end{proof}
+
+\begin{corollary}[Unimodular, Hadamard, and weighing matrices]\label{cor:hadamard-mat}
+\begin{enumerate}
+  \item For a unimodular matrix, take $r=0$ in Theorem~\ref{thm:snf-rigidity}.
+  \item If $M \in \Z^{n\times n}$ satisfies $M^\top M = 2^m I_n$ ($m \ge 0$, e.g., the Sylvester Hadamard matrix $H_{2^m}$ or any integer weighing matrix of weight $2^m$), then one may take $r=m$ since $M^{-1}=2^{-m}M^\top$. Thus $\kappa(M) = 1$, and $\tilde{\epsilon} = \|E\|_F/\|M\|_F = \epsilon$, giving $\rank(Z) \ge (1-\epsilon^2)n\cdot \frac{q - m - \log_2(1 + \epsilon/\sqrt{1-\epsilon^2})}{q + b}$ for $q>m$. In particular $b=0$, $q=2m$, $m\ge2$ and $\epsilon=1/2$ give $\rank(Z)\ge3n/16$.
+\end{enumerate}
+\end{corollary}
+
+\begin{proof}
+The unimodular inverse is integral. For the second assertion, all singular values equal $2^{m/2}$. The last inequality follows because $\log(1+1/\sqrt3)<1$ and $(m-1)/(2m)\ge1/4$ for $m\ge2$.
+\end{proof}
+
+\begin{theorem}[Hadamard wires]\label{thm:hadamard-tensor}
+Fix $k \ge 1$ and positive integers $E_1,\dots,E_k$ with $E = \sum_{j=1}^k E_j$. On $S_k = \{\pm e_1,\dots,\pm e_k\} \subset \R^k$, let $W = \bigotimes_{j=1}^k D_{\{-e_j, e_j\}}(2^{E_j})$ and $W_H := \bigl(\bigotimes_{j=1}^k (H_{2^{E_j}} \otimes I_{2^{E_j}})\bigr) W$. Here $H_d$ is an unnormalized Sylvester matrix. Suppose $W_H = Z + G + L$ with $Z \in 2^{-B}\Z$, $G \in 2^Q\Z$ ($B\ge0$, $Q\ge5E$ integers), $\|L\|_F \le 2^{-9E/2}\|W_H\|_F$, and $\log_2(B+1) = o(E)$ for fixed $k$. Then
+\[
+  \cP_k(Z) \;\ge\; 2E - O_k\!\left(1 + \log_2(2 + B/E)\right).
+\]
+\end{theorem}
+
+\begin{proof}
+Apply the invertible local operator $\cL := 2^{-E}\bigotimes_{j=1}^k (H_{2^{E_j}}^\top \otimes I_{2^{E_j}})$ to $W_H = Z + G + L$, obtaining $W = \cL(Z) + \cL(G) + \cL(L)$ with $\cP_k(\cL(Z)) = \cP_k(Z)$, $\cL(Z) \in 2^{-(B+E)}\Z$, $\cL(G) \in 2^{Q-E}\Z \subseteq 2^{4E}\Z$, and $\|\cL(L)\|_\infty \le \|\cL(L)\|_F = 2^{-E/2}\|L\|_F \le 2^{-4E}$ (using $\|W_H\|_F = 2^E$). Applying~\cite[Corollary~8.5]{OpenAI2026ATG} with $B'=B+E$ completes the proof, since $\log(B+E+1)\le\log(B+1)+\log(E+1)=o(E)$.
+\end{proof}
+
+
+\phantomsection\pdfbookmark[1]{Scope of the Lean formalization}{scope}\section*{Scope of the Lean formalization}
+The accompanying \modulelink{} covers 55 named theorems and lemmas, checked with Lean and Mathlib 4.36.0. \texttt{Central} traces coefficient windows on expression graphs with shared subexpressions. It proves the interval decomposition and its stability under position-dependent sampling. \texttt{Arc} checks the chord recurrence bound and the exponent $0.10928$. \texttt{Robust} derives the finite size estimates from transport, the sum rule and the indicated spectral inequalities. \texttt{Blocks} proves the binary permutation criterion, coordinate contraction, the parity residual and the Hamming reduction. \texttt{Dyadic} checks the matrix denominator, divisibility, energy and rank transfers. External inputs include the spectral theorems, identification of chord sums with distances, the determinant sign normalization, continuity of cosine, the interpretation of singular values and the tensor realization of the local Hadamard inverse. The asymptotic readings are deductions in the manuscript.
+
+\phantomsection\pdfbookmark[1]{Contributions and availability}{credits}\section*{Contributions and availability}
+Gemini 4 Neon developed the original arguments and wrote the first draft. ChatGPT 6.3 Astra prepared the conditional Lean proofs and revised the exposition. These two names identify AI systems under the project's attribution convention. ZOU Yufeng initiated the project, commissioned the formalization and maintains the \paperlink{public repository}, which contains the manuscript, source and verification instructions. This independent manuscript has not undergone peer review.
+
+\begingroup\small\raggedright
+\phantomsection\pdfbookmark[1]{References}{refs}\begin{thebibliography}{99}
+
+\bibitem{AW2017}
+J.~Alman and R.~Williams,
+\emph{Probabilistic rank and matrix rigidity},
+in Proc.\ 49th ACM STOC, 641--652, 2017.
+
+\bibitem{HWY2010}
+P.~Hrube\v{s}, A.~Wigderson, and A.~Yehudayoff,
+\emph{Non-commutative circuits and the sum-of-squares problem},
+in Proc.\ 42nd ACM STOC, 667--676, 2010.
+
+\bibitem{OpenAI2026EG}
+OpenAI,
+\emph{Euclidean geometry in the asymptotic spectrum of tensors},
+manuscript, November~24, 2026.
+
+\bibitem{OpenAI2026ATG}
+OpenAI,
+\href{https://github.com/openai/math}{\emph{Arithmetic tensor geometry}},
+manuscript, December~9, 2026.
+
+\bibitem{Raz2026}
+R.~Raz,
+\emph{Exponential lower bounds for non-commutative circuits},
+preprint, \href{https://arxiv.org/abs/2612.06725v2}{arXiv:2612.06725v2}, December~10, 2026.
+
+\bibitem{Str73}
+V.~Strassen,
+\emph{Vermeidung von Divisionen},
+J.\ Reine Angew.\ Math.\ 264 (1973), 184--202.
+\end{thebibliography}
+\endgroup
+
+\end{document}

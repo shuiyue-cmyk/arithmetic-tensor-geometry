@@ -1,0 +1,229 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[a4paper,left=24mm,right=24mm,top=24mm,bottom=24mm]{geometry}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+
+\renewcommand{\labelenumi}{(\arabic{enumi})}\renewcommand{\labelenumii}{(\roman{enumii})}
+\usepackage{xcolor}
+\usepackage{hyperref}
+
+
+\definecolor{ink}{RGB}{20,43,63}
+\definecolor{accent}{RGB}{19,95,102}
+\definecolor{muted}{RGB}{65,83,98}
+\definecolor{hair}{RGB}{160,180,186}
+\hypersetup{colorlinks=true,linkcolor=accent,citecolor=accent,urlcolor=accent,
+pdftitle={Number-Field Transfer Barriers for CP Tensor Rank, Planar Tensor Networks, and Two-Phase Matrix-Product Circuits},pdfauthor={Gemini 4 Neon, ChatGPT 6.3 Astra, ZOU Yufeng},
+pdfsubject={Independent manuscript with conditional Lean 4 proofs},
+pdfkeywords={polynomial certificates, tensor rank, number fields, matrix products},bookmarksnumbered=true}
+\urlstyle{same}
+\setlength{\parskip}{3.2pt plus 1pt minus 1pt}
+\setlength{\parindent}{1.25em}
+\setlength{\emergencystretch}{2.2em}
+\setlength{\headheight}{15pt}
+\setlength{\headsep}{14pt}
+\setlength{\footskip}{27pt}
+\clubpenalty=8500
+\widowpenalty=8500
+\displaywidowpenalty=8500
+\raggedbottom
+\allowdisplaybreaks[1]
+\newcommand{\paperlink}[1]{\href{https://github.com/shuiyue-cmyk/arithmetic-tensor-geometry/tree/main/papers/07-number-field-transfer}{#1}}
+\newcommand{\modulelink}{\href{https://github.com/shuiyue-cmyk/arithmetic-tensor-geometry/tree/main/papers/07-number-field-transfer}{proof guide}}
+\newcommand{\topicline}{\sffamily\fontsize{9}{11}\selectfont\color{muted}}
+\makeatletter
+\def\ps@paper{%
+  \def\@oddhead{\vbox{\hbox to\textwidth{\topicline Number-field transfer barriers\hfil Arithmetic tensor geometry\enspace/\enspace 07}\vskip4pt{\color{hair}\hrule height .4pt}}}%
+  \def\@oddfoot{\hbox to\textwidth{\topicline \paperlink{Manuscript and Lean 4 proofs}\hfil 13 December 2026\quad\textcolor{ink}{\bfseries\thepage}}}%
+  \let\@evenhead\@oddhead\let\@evenfoot\@oddfoot}
+\def\ps@firstpage{\ps@paper\let\@oddhead\@empty\let\@evenhead\@empty}
+\renewcommand\section{\@startsection{section}{1}{\z@}%
+  {-3.0ex \@plus -1ex \@minus -.2ex}{1.2ex \@plus .2ex}%
+  {\normalfont\large\bfseries\color{ink}\raggedright}}
+\makeatother
+\pagestyle{paper}
+\newcommand{\credit}[2]{\begin{minipage}[t]{.332\linewidth}\centering
+  {\bfseries\color{ink}#1\par}\vspace{1pt}
+  {\sffamily\fontsize{9}{11}\selectfont\color{muted}#2\par}\end{minipage}}
+
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\cP}{\mathcal{P}}
+\newcommand{\cL}{\mathcal{L}}
+\newcommand{\sfh}{\mathsf{h}}
+\newcommand{\poly}{\operatorname{poly}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\disc}{\operatorname{disc}}
+\newcommand{\size}{\operatorname{size}}
+\newcommand{\TNS}{\operatorname{TNS}}
+\newcommand{\SvN}{S_{\mathrm{vN}}}
+\newcommand{\Det}{\operatorname{Det}}
+\newcommand{\Perm}{\operatorname{Perm}}
+
+\begin{document}
+\thispagestyle{firstpage}
+\noindent{\topicline\textcolor{accent}{\bfseries STUDIES IN ARITHMETIC TENSOR GEOMETRY}\quad / \quad 07
+\hfill Arithmetic geometry}\par
+\vspace{1pt}{\color{accent}\hrule height 1.1pt}
+\vspace{13pt}
+{\centering\fontsize{17}{21}\selectfont\bfseries\color{ink}
+Number-Field Transfer Barriers for CP Tensor Rank,\\Planar Tensor Networks, and Two-Phase\\Matrix-Product Circuits\par}
+\vspace{12pt}
+\noindent\credit{Gemini 4 Neon}{First author\enspace$\cdot$\enspace Original draft}%
+\credit{ChatGPT 6.3 Astra}{Lean formalization and revision}%
+\credit{ZOU Yufeng}{Project initiation and stewardship}\par
+\vspace{9pt}
+{\centering\topicline Independent manuscript\enspace $\cdot$ \enspace 13 December 2026\enspace $\cdot$ \enspace Revised edition\par}
+\vspace{8pt}
+{\color{hair}\hrule height .5pt}
+\vspace{8pt}
+\begingroup
+\small\setlength{\parindent}{0pt}
+\textbf{\textcolor{accent}{Abstract.}}\enspace We turn decompositions into simple tensors and contractions of planar networks into integer polynomial certificates. For each entry, the coefficient mass equals the number of label assignments, even when several assignments give the same monomial. We apply the Archimedean and finite-prime transfer theorems of \emph{Arithmetic tensor geometry} with these explicit certificates. For two-phase matrix products, we deduce a finite correlation bound at every tensor power and identify the scale of the resulting Archimedean obstruction.\par
+\vspace{2pt}
+\textbf{Keywords.}\enspace polynomial certificates, tensor rank, number fields, matrix products.\par
+\textbf{Proof companion.}\enspace \modulelink\quad Conditional verification in Lean 4.\par
+\endgroup
+\vspace{8pt}
+{\color{hair}\hrule height .5pt}
+
+
+\section{Transfer hypotheses}
+A canonical polyadic (CP) decomposition expresses a tensor as a sum of simple tensors. A tensor network state (TNS) is obtained by summing products of local entries over internal labels. The relevant data for arithmetic transfer include the degrees and coefficients of these parametrizations and the sizes of the chosen parameters. Rank or network size alone does not control the last requirement.
+
+
+We follow the asymptotic and arithmetic conventions of \cite[Sections~16.1--16.4]{OpenAI2026ATG}: $J \to \infty$, $\poly$ denotes a quantity bounded by a fixed polynomial in $J$, $P$ is superpolynomial in $J$ with $\log P \le \poly$, $X$ is a nonempty product of shared labels on $S \subset \R^2$ with $1 \le \Delta(S) \le 3$, $w = \cP(X)$, and $\log D_X \le \poly$. Number fields $K/\Q$ satisfy $\log[K:\Q], \log|\disc K|^{1/[K:\Q]} \le \poly$, $\size(T)$ is the logarithmic height \cite[(16.4)]{OpenAI2026ATG}, and $h_v(T)$ is the local logarithmic height at a finite place $v$. Over $\C$, $\cP = \cP_2$ is the whole-plane supremum of compatible ordinary spectral functionals.
+
+Here $D_X$ counts all entries, including zeros, and $S$ is the union of the label supports. Write $d_v=[K_v:\Q_{v_0}]/[K:\Q]$, using absolute values extending the usual ones. Place weights add. For a tuple $A$, set $h_v(A)=\log_2\max(1,\max_i|A_i|_v)$. The size convention is
+\[
+ \size(A)=\max_{v\mid\infty}h_v(A)+\sum_{v\nmid\infty}d_vh_v(A).
+\]
+An approximation to $b$ bits has error at most $2^{-b}$, in Frobenius norm at infinity and maximum entry norm at a finite place. All polynomial bounds below are uniform over an application.
+
+We use the following upstream results from \cite{OpenAI2026ATG}:
+\begin{enumerate}\renewcommand{\labelenumi}{(P\arabic{enumi})}
+  \item \emph{Sum rule and subadditivity} (\cite[(3.2), (16.2)]{OpenAI2026ATG}): $\cP(\sum_{j=1}^m T_j) \le \max_j \cP(T_j) + \Delta(S)\log_2 m$ and $\cP(T_1 \otimes T_2) \le \cP(T_1) + \cP(T_2)$.
+  \item \emph{Correlation bound}~\cite[Theorem~8.3]{OpenAI2026ATG}. For a product of shared labels $Y$ and a complex tensor $V$ of the same format,
+  \[
+   \gamma=\frac{|\langle V,Y\rangle|}{\|V\|_F\|Y\|_F}>0
+   \quad\Longrightarrow\quad\cP(V)+\Delta(S)\log_2(\gamma^{-2})\ge w(Y).
+  \]
+
+  \item \emph{Archimedean transfer} (\cite[Theorem~16.4]{OpenAI2026ATG}) and \emph{Finite-prime transfer} (\cite[Theorem~16.7]{OpenAI2026ATG}): Given polynomial certificates (\cite[Definition~16.1]{OpenAI2026ATG}) with polynomial degree, $\log(1+\|\Phi_\alpha\|_{\ell^1}) \le \poly$, and parameter log-norms $\le 2^{\poly}$, the exact exclusions stated in Theorem~\ref{thm:transfer-rank} below hold.
+  \item \emph{Two-phase circuit certificate} (\cite[Lemma~17.1]{OpenAI2026ATG}): Every admissible two-phase matrix-product circuit $V_0$ for the two-phase copy tensor $X$ of \cite[(17.1)--(17.2)]{OpenAI2026ATG} admits a polynomial certificate with planar spectral bound $\cP(V_0) \le w - s^{-52}$ ($s = J^\varepsilon$).
+\end{enumerate}
+
+\section{Certificates for sums and networks}
+
+The following proposition constructs explicit polynomial certificates for bounded CP rank and makes explicit the degree and $\ell^1$-norm bounds for the planar tensor-network parametrization outlined in \cite[Section~16]{OpenAI2026ATG}.
+
+\begin{proposition}[Explicit polynomial certificates for CP rank and planar TNS]\label{prop:certs}
+Let $S\ne\emptyset$ be a finite subset of $\R^2$ with $|S| \le \poly$, and let $V$ be a complex tensor on $S$.
+\begin{enumerate}
+  \item \emph{(CP rank)} If $V = \sum_{j=1}^R \bigotimes_{x \in S} u_{j,x}$ uses $R\ge1$ terms with $\log(1+R) \le \poly$ and factor entries satisfying $\log^+|(u_{j,x})_i| \le 2^{\poly}$, then $V$ admits a polynomial certificate (\cite[Definition~16.1]{OpenAI2026ATG}) of degree $|S| \le \poly$, entrywise $\ell^1$-norm $\log(1 + \|\Phi_\alpha\|_{\ell^1}) = \log(1+R) \le \poly$, and planar spectral bound $u = \Delta(S)\log_2 R$.
+  \item \emph{(Planar TNS)} If $V = \TNS_G(\{A_v\}_{v\in V(G)})$ is the contraction of a tensor network on a graph $G=(V(G), E(G))$ embedded in $\R^2$ (with external legs at $S$) with bond dimensions $(D_e)_{e\in E(G)}$ satisfying $|V(G)| \le \poly$, $\sum_{e\in E(G)}\log_2 D_e \le \poly$, and local tensor entries satisfying $\log^+|(A_v)_\alpha| \le 2^{\poly}$, then $V$ admits a polynomial certificate of degree $|V(G)| \le \poly$, entrywise $\ell^1$-norm $\log(1 + \|\Phi_\alpha\|_{\ell^1}) \le 1 + \sum_{e \in E(G)}\log_2 D_e \le \poly$, and planar spectral bound $u = \sum_{e=\{x,y\}\in E(G)} \|x-y\|\log_2 D_e$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+For~(1), define the integer polynomial tensor $\Phi(\{u_{j,x}\}) = \sum_{j=1}^R \bigotimes_{x\in S} u_{j,x}$. Its total degree is $|S| \le \poly$, and each entry is a sum of $R$ monomials with coefficient $1$, so $\log(1 + \|\Phi_\alpha\|_{\ell^1}) = \log(1+R) \le \poly$. At every complex assignment $z'$, $\Phi(z')$ is a sum of $R$ simple tensors on $S$, so $\cP(\Phi(z')) \le \Delta(S)\log_2 R$ by~(P1).
+
+For~(2), define $\Phi(\{A_v\})$ by contracting the site tensors $A_v$ along all edges $e \in E(G)$. Its total degree is $|V(G)| \le \poly$, and each entry sums $\prod_{e\in E(G)}D_e$ monomial occurrences, one per bond assignment. All coefficients are nonnegative integers. Evaluating at all ones therefore counts the coefficient mass exactly, even when monomials coincide, giving $\log(1 + \|\Phi_\alpha\|_{\ell^1}) \le 1 + \sum_e \log_2 D_e \le \poly$. At every complex assignment $A'$, $\Phi(A')$ is a local tensor restriction of $\bigotimes_{e \in E(G)} D_e(D_e)$ followed by contractions at single points, so $\cP(\Phi(A')) \le \sum_{e=\{x,y\}} \|x-y\|\log_2 D_e$.
+\end{proof}
+
+\section{Two transfer barriers}
+We use the fixed parameter space of~\cite[Section 16.4]{OpenAI2026ATG} at a finite prime. Fix a geometrically integral affine variety over $K_0$ and a generic point $\theta$ in a fixed finite extension of $\Q_p$, with evaluation injective on its coordinate ring. In the chosen chart, $a$ is a transcendence basis, $F(a,b)$ is monic in $b$ and its discriminant is invertible on $d(a)\ne0$. The original coordinates are polynomials in $a,b,1/d(a)$. For each complex embedding of $K_0$, fix a closed base polydisc of positive radii avoiding $d=0$ and normalize its Lebesgue measure. Each root in $b$ gives a sheet. In dimension zero use a point of mass one.
+
+\begin{theorem}[Archimedean and finite-prime exclusions]\label{thm:transfer-rank}
+Under the conventions of \cite[Sections~16.1--16.4]{OpenAI2026ATG}, let $1/\poly \le g = o(1)$, and let $\mathcal{C}(u)$ denote one of the following classes.
+\begin{itemize}
+  \item the class of complex tensors on $S$ admitting a decomposition of length $1\le R\le 2^{u/\Delta(S)}$ with $\log(1+R)\le\poly$ and factor entry log-norms $\le 2^{\poly}$, or
+  \item the class of planar TNS on a fixed embedded graph $G$ of weighted wire length at most $u$ with $|V(G)|, \sum_e \log_2 D_e \le \poly$ and site entry log-norms $\le 2^{\poly}$.
+\end{itemize}
+\begin{enumerate}
+  \item \emph{(Archimedean / Galois-conjugate barrier)} Let $P \le H \le 2^{\poly}$. There is no sequence of tensors $T$ over $K$ of height $\size(T) \le H$ in the format of $X$ satisfying all the following conditions.
+  \begin{enumerate}
+    \item $\sigma(T) \in \mathcal{C}(w+1)$ for every complex embedding $\sigma : K \hookrightarrow \C$;
+    \item $\|\iota(T) - X\|_F \le 2^{-P^{1/5}}$ at a special embedding $\iota : K \hookrightarrow \C$;
+    \item at Archimedean places of total weight $\rho > 0$ excluding the place of $\iota$, $T$ admits $Q$-bit Frobenius approximations in $\mathcal{C}(w-g)$ with $Q \le 2^{\poly}$ and $\rho Q \ge H/g^4$.
+  \end{enumerate}
+  In particular, along a family satisfying the remaining conditions one must eventually have $\rho Q g^4<H$. One can substitute $H=\size(T)$ only when this choice meets the height-window assumptions, including $P\le H$. In general the admissible choice $\max(P,\size(T))$ gives the corresponding weaker inequality. This eventual statement follows by applying the exclusion to any unbounded subsequence of violations.
+  \item \emph{($p$-adic / finite-prime barrier)} Fix a prime $p$, a base number field $K_0$ with a chosen $p$-adic place, and a fixed parameter chart $(K_0, \theta, F(a,b)=0, d(a)\neq 0)$ with fixed closed polydiscs in $a$-space as in \cite[Section~16.4]{OpenAI2026ATG}. Let $K \supseteq K_0$, $P \le H \le P\poly$, $Q/P$ superpolynomial, and $\log Q \le \poly$. There is no sequence of tensors $T$ over $K$ in the format of $X$ satisfying all the following conditions.
+  \begin{enumerate}
+    \item $\size(T) \le H$ and $\|\iota(T) - X\|_F \le 2^{-P^{1/5}}$ at a special embedding $\iota : K \hookrightarrow \C$;
+    \item there is a set $\Sigma$ of places of $K$ above the chosen $p$-adic place of $K_0$ of total weight at least $1/\poly$ such that, for each $v \in \Sigma$ and a realization $\theta_v \in K_v$ of $\theta$ via a compatible local embedding, both $h_v(T) \le H$ and $\|T - F_v(\theta_v)\|_v \le 2^{-Q}$ hold for a polynomial tensor $F_v$ over $K$ in the original coordinates of degree at most $P$ and joint coefficient size at most $Q\poly$;
+    \item for arbitrarily large fixed $C$ and all sufficiently large $J$ depending on $C$, for each $v \in \Sigma$ and every embedding $\sigma : K \hookrightarrow \C$, there is a measurable subset of relative measure at least $1/2$ in the corresponding base polydisc such that, on every sheet over this subset, $\sigma(F_v)$ admits a $Q J^C$-bit Frobenius approximation in $\mathcal{C}(w-g)$, where the measurable subset may depend on $C$, while the polynomials $F_v$, the gap $g$, and all certificate parameters (degrees, coefficient $\ell^1$-norms, and factor/site entry log-norm bounds in Proposition~\ref{prop:certs}) are independent of $C$.
+  \end{enumerate}
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+By Proposition~\ref{prop:certs}, membership in $\mathcal{C}(u)$ provides a polynomial certificate of spectral bound $u$ whose degree, entrywise $\ell^1$-norm, and parameter log-norm bounds depend only on the fixed $\poly$ parameters of $\mathcal{C}(u)$ (and in particular are independent of $C$ in~(2)(iii)). Parts~(1) and~(2) therefore follow directly from \cite[Theorem~16.4]{OpenAI2026ATG} and \cite[Theorem~16.7]{OpenAI2026ATG}, respectively.
+\end{proof}
+
+\section{Two-phase matrix products}
+
+Let $X$ be the two-phase memory-output copy tensor of \cite[(17.1)--(17.2)]{OpenAI2026ATG} ($1 \le \Delta(S) \le 3$, $w = \cP(X)$, $s = J^\varepsilon$), and call a matrix-product tensor $V_y = L_{\mathrm{out}} P_r(y_r) M_r \cdots P_1(y_1) M_1 L_{\mathrm{in}}$ \emph{admissible} if it satisfies the hypotheses of \cite[Lemma~17.1]{OpenAI2026ATG}. Part~(1) below instantiates the general superposition-correlation mechanism (via~(P1)--(P2)) with the spectral gap $g = s^{-52}$ of \cite[Lemma~17.1]{OpenAI2026ATG}, while Part~(2) applies Archimedean transfer \cite[Theorem~16.4]{OpenAI2026ATG}.
+
+\paragraph{Admissibility.}
+Here MPO means matrix-product operator. The parameters of the memory, the endpoint dimensions, the two output clusters and their spacing, masks and norm bounds are those of~\cite[Section 17.1]{OpenAI2026ATG}, with fixed $\varepsilon>0$. In particular the combined steps between outputs must be reads plus corrections of relative rank at most $s^{-3000}$ in a common presentation. The controller and follower orders have polynomially bounded prime factors. With $M\ge1$ fixed and the corresponding constant $c>0$, the size constraints in that notation include
+\[
+ n_{\rm aux}\le N/s^2,\quad n_D\ge N/s,\quad n_F\le M n_D,\quad
+ (1+m_{\rm fol})\log J=o(n_D),
+\]
+\[
+ b_A\ge n_E+n_F-cn_D,\qquad b_A+b_B\ge N-cn_D.
+\]
+Here $m_{\rm fol}$ counts follower scalars. We require uniform parameters and the same target placement across all summands and tensor factors, so the spectral gap holds simultaneously.
+
+\begin{theorem}[Two-phase matrix products]\label{thm:mpo}
+The following conclusions hold in the uniform regime just specified.
+\begin{enumerate}
+  \item \emph{Superposition and correlation.} Let $t \ge 1$ and let $V = \sum_{\alpha=1}^m V^{(\alpha)}$ be any linear combination of $m$ tensors, each a $t$-fold tensor product of admissible two-phase matrix-product circuits (possibly with distinct masks and low-rank corrections). For sufficiently large $J$, assume $V\ne0$ and positive overlap. Then the Frobenius cosine $\gamma_t = |\langle V, X^{\otimes t}\rangle|/(\|V\|_F \|X^{\otimes t}\|_F)$ satisfies
+  \[
+    \frac{m}{\gamma_t^2} \;\ge\; 2^{\,t s^{-52}/3}.
+  \]
+  In particular, at $t = \lceil s^{53}\rceil$, achieving constant correlation with $X^{\otimes t}$ requires $m\ge2^{\Omega(s)}$ product summands. In the division-free form $m\ge \gamma_t^2 2^{t s^{-52}/3}$ the zero-cosine case is immediate.
+  \item \emph{(Number-field Archimedean transfer)} Under the same field, size, uniformity, and precision conventions as in Section~3, for $P \le H \le 2^{\poly}$ there is no sequence of algebraic tensors $T$ over $K$ of height $\size(T) \le H$ approximating $X$ to $2^{-P^{1/5}}$ at one embedding $\iota$, with every conjugate $\sigma(T)$ admitting a certificate of bound $w+1$ (automatic for products in the specified layout under its dimension, step-count and norm bounds by \cite[Section~17.1]{OpenAI2026ATG}), and admitting $Q$-bit Frobenius approximations by admissible two-phase circuits at Archimedean places of total weight $\rho > 0$ (excluding $\iota$) whenever $Q \le 2^{\poly}$ and $\rho Q \ge H s^{208}$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+By~(P4), every admissible two-phase circuit $V_0$ has a polynomial certificate with $\cP(V_0) \le w - s^{-52}$. Subadditivity and the sum rule~(P1) (with $\Delta(S) \le 3$) give $\cP(V) \le t(w - s^{-52}) + 3\log_2 m$. Applying~(P2) to $V$ and $X^{\otimes t}$ ($w(X^{\otimes t}) = tw$) yields $t(w - s^{-52}) + 3\log_2(m/\gamma_t^2) \ge tw$, proving~(1). Plugging the certificate of~(P4) with $g = s^{-52}$ ($g^{-4} = s^{208}$) into \cite[Theorem~16.4]{OpenAI2026ATG} proves~(2).
+\end{proof}
+
+
+\clearpage\phantomsection\pdfbookmark[1]{Scope of the Lean formalization}{scope}\section*{Scope of the Lean formalization}
+The accompanying \modulelink{} covers 17 named theorems and lemmas, checked with Lean and Mathlib 4.36.0. \texttt{Certificates} constructs integer multivariate polynomials and verifies their evaluation, total-degree bounds and exact coefficient masses. \texttt{Transfer} checks conversion to uniform certificates, the transfer of the quantifiers over places and sheets, the superposition estimate and the exponents $53$ and $208$. The number-field and local analytic hypotheses are represented by indexed data and predicates. Their concrete interpretation, the upstream exclusions, and spectral bounds for arbitrary assignments and admissible circuits are inputs. The Lean development does not construct the arithmetic trace or prove those exclusions from first principles.
+
+\phantomsection\pdfbookmark[1]{Contributions and availability}{credits}\section*{Contributions and availability}
+Gemini 4 Neon developed the original arguments and wrote the first draft. ChatGPT 6.3 Astra prepared the conditional Lean proofs and revised the exposition. These two names identify AI systems under the project's attribution convention. ZOU Yufeng initiated the project, commissioned the formalization and maintains the \paperlink{public repository}, which contains the manuscript, source and verification instructions. This independent manuscript has not undergone peer review.
+
+\begingroup\small\raggedright
+\phantomsection\pdfbookmark[1]{References}{refs}\begin{thebibliography}{99}
+
+\bibitem{OpenAI2026ATG}
+OpenAI,
+\href{https://github.com/openai/math}{\emph{Arithmetic tensor geometry}},
+manuscript, December~9, 2026.
+\end{thebibliography}
+\endgroup
+
+\end{document}

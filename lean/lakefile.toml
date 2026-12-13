@@ -1,6 +1,6 @@
 name = "ArithmeticTensorGeometry"
 version = "0.1.0"
-defaultTargets = ["Stabilizer", "Rigidity", "Catalysis", "Sectors"]
+defaultTargets = ["Stabilizer", "Rigidity", "Catalysis", "Sectors", "Central", "Arc", "Robust", "Blocks", "Dyadic", "Networks", "Certificates", "Transfer"]
 
 [[lean_lib]]
 name = "Stabilizer"
@@ -13,6 +13,30 @@ name = "Catalysis"
 
 [[lean_lib]]
 name = "Sectors"
+
+[[lean_lib]]
+name = "Central"
+
+[[lean_lib]]
+name = "Arc"
+
+[[lean_lib]]
+name = "Robust"
+
+[[lean_lib]]
+name = "Blocks"
+
+[[lean_lib]]
+name = "Dyadic"
+
+[[lean_lib]]
+name = "Networks"
+
+[[lean_lib]]
+name = "Certificates"
+
+[[lean_lib]]
+name = "Transfer"
 
 [[require]]
 name = "mathlib"

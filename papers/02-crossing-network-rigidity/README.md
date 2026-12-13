@@ -4,7 +4,7 @@
 
 [Collection](../../README.md) · [Read the paper](crossing_network_and_code_rigidity.pdf) · [LaTeX source](crossing_network_and_code_rigidity.tex) · [Lean proofs](../../lean/Rigidity.lean)
 
-**Conditional Lean 4 formalization · Paper 02 of 4.**
+**Conditional Lean 4 formalization · Paper 02.**
 
 For a sum of $r$ terms with spectral upper bound $W$, positive width $D$ and positive cosine $\gamma$, the core estimate is
 

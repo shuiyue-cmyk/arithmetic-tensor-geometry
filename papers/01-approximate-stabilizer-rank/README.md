@@ -4,7 +4,7 @@
 
 [Collection](../../README.md) · [Read the paper](approximate_stabilizer_rank.pdf) · [LaTeX source](approximate_stabilizer_rank.tex) · [Lean proofs](../../lean/Stabilizer.lean)
 
-**Conditional Lean 4 formalization · Paper 01 of 4.**
+**Conditional Lean 4 formalization · Paper 01.**
 
 For $k=\lceil6\log_2 n\rceil$, $m=\lfloor n/(7k)\rfloor$, the conclusion of `approximateRank` is
 

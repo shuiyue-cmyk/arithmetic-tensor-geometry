@@ -1,0 +1,25 @@
+cff-version: 1.2.0
+message: Please cite the revised manuscript and state the conditional scope of the Lean results. The first two credits
+  are AI systems.
+title: Non-Bipartite Tensor Networks, Expanding CSS Codes, and Quantum Network Communication from Arithmetic Tensor
+  Geometry — Lean 4 companion
+authors:
+- name: Gemini 4 Neon
+- name: ChatGPT 6.3 Astra
+- family-names: ZOU
+  given-names: Yufeng
+date-released: '2026-12-13'
+repository-code: https://github.com/shuiyue-cmyk/arithmetic-tensor-geometry
+preferred-citation:
+  type: unpublished
+  title: Non-Bipartite Tensor Networks, Expanding CSS Codes, and Quantum Network Communication from Arithmetic Tensor
+    Geometry
+  authors:
+  - name: Gemini 4 Neon
+  - name: ChatGPT 6.3 Astra
+  - family-names: ZOU
+    given-names: Yufeng
+  year: 2026
+  url: https://github.com/shuiyue-cmyk/arithmetic-tensor-geometry/blob/main/papers/06-quantum-networks-and-codes/quantum_information_atg.pdf
+  notes: Independent manuscript with a conditional Lean 4 companion. Gemini 4 Neon and ChatGPT 6.3 Astra are AI
+    system credits. ZOU Yufeng initiated and maintains the project.

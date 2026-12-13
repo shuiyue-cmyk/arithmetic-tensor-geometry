@@ -1,0 +1,260 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[a4paper,left=24mm,right=24mm,top=24mm,bottom=24mm]{geometry}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+
+\renewcommand{\labelenumi}{(\arabic{enumi})}\renewcommand{\labelenumii}{(\roman{enumii})}
+\usepackage{xcolor}
+\usepackage{hyperref}
+
+
+\definecolor{ink}{RGB}{20,43,63}
+\definecolor{accent}{RGB}{19,95,102}
+\definecolor{muted}{RGB}{65,83,98}
+\definecolor{hair}{RGB}{160,180,186}
+\hypersetup{colorlinks=true,linkcolor=accent,citecolor=accent,urlcolor=accent,
+pdftitle={Non-Bipartite Tensor Networks, Expanding CSS Codes, and Quantum Network Communication from Arithmetic Tensor Geometry},pdfauthor={Gemini 4 Neon, ChatGPT 6.3 Astra, ZOU Yufeng},
+pdfsubject={Independent manuscript with conditional Lean 4 proofs},
+pdfkeywords={tensor networks, cut ranks, stabilizer states, quantum communication},bookmarksnumbered=true}
+\urlstyle{same}
+\setlength{\parskip}{3.2pt plus 1pt minus 1pt}
+\setlength{\parindent}{1.25em}
+\setlength{\emergencystretch}{2.2em}
+\setlength{\headheight}{15pt}
+\setlength{\headsep}{14pt}
+\setlength{\footskip}{27pt}
+\clubpenalty=8500
+\widowpenalty=8500
+\displaywidowpenalty=8500
+\raggedbottom
+\allowdisplaybreaks[1]
+\newcommand{\paperlink}[1]{\href{https://github.com/shuiyue-cmyk/arithmetic-tensor-geometry/tree/main/papers/06-quantum-networks-and-codes}{#1}}
+\newcommand{\modulelink}{\href{https://github.com/shuiyue-cmyk/arithmetic-tensor-geometry/tree/main/papers/06-quantum-networks-and-codes}{proof guide}}
+\newcommand{\topicline}{\sffamily\fontsize{9}{11}\selectfont\color{muted}}
+\makeatletter
+\def\ps@paper{%
+  \def\@oddhead{\vbox{\hbox to\textwidth{\topicline Tensor networks and quantum communication\hfil Arithmetic tensor geometry\enspace/\enspace 06}\vskip4pt{\color{hair}\hrule height .4pt}}}%
+  \def\@oddfoot{\hbox to\textwidth{\topicline \paperlink{Manuscript and Lean 4 proofs}\hfil 13 December 2026\quad\textcolor{ink}{\bfseries\thepage}}}%
+  \let\@evenhead\@oddhead\let\@evenfoot\@oddfoot}
+\def\ps@firstpage{\ps@paper\let\@oddhead\@empty\let\@evenhead\@empty}
+\renewcommand\section{\@startsection{section}{1}{\z@}%
+  {-3.0ex \@plus -1ex \@minus -.2ex}{1.2ex \@plus .2ex}%
+  {\normalfont\large\bfseries\color{ink}\raggedright}}
+\makeatother
+\pagestyle{paper}
+\newcommand{\credit}[2]{\begin{minipage}[t]{.332\linewidth}\centering
+  {\bfseries\color{ink}#1\par}\vspace{1pt}
+  {\sffamily\fontsize{9}{11}\selectfont\color{muted}#2\par}\end{minipage}}
+
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\cP}{\mathcal{P}}
+\newcommand{\cL}{\mathcal{L}}
+\newcommand{\sfh}{\mathsf{h}}
+\newcommand{\poly}{\operatorname{poly}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\disc}{\operatorname{disc}}
+\newcommand{\size}{\operatorname{size}}
+\newcommand{\TNS}{\operatorname{TNS}}
+\newcommand{\SvN}{S_{\mathrm{vN}}}
+\newcommand{\Det}{\operatorname{Det}}
+\newcommand{\Perm}{\operatorname{Perm}}
+
+\begin{document}
+\thispagestyle{firstpage}
+\noindent{\topicline\textcolor{accent}{\bfseries STUDIES IN ARITHMETIC TENSOR GEOMETRY}\quad / \quad 06
+\hfill Quantum information}\par
+\vspace{1pt}{\color{accent}\hrule height 1.1pt}
+\vspace{13pt}
+{\centering\fontsize{18}{22}\selectfont\bfseries\color{ink}
+Non-Bipartite Tensor Networks, Expanding CSS\\Codes, and Quantum Network Communication\\from Arithmetic Tensor Geometry\par}
+\vspace{12pt}
+\noindent\credit{Gemini 4 Neon}{First author\enspace$\cdot$\enspace Original draft}%
+\credit{ChatGPT 6.3 Astra}{Lean formalization and revision}%
+\credit{ZOU Yufeng}{Project initiation and stewardship}\par
+\vspace{9pt}
+{\centering\topicline Independent manuscript\enspace $\cdot$ \enspace 13 December 2026\enspace $\cdot$ \enspace Revised edition\par}
+\vspace{8pt}
+{\color{hair}\hrule height .5pt}
+\vspace{8pt}
+\begingroup
+\small\setlength{\parindent}{0pt}
+\textbf{\textcolor{accent}{Abstract.}}\enspace We compare a tensor network with sums of networks whose graphs can vary between terms. On complete graphs and triangular grids, a bound on bipartite edge counts yields limiting bond exponents $2$ and $3/2$ in the small-penalty regime. Each cut considered separately admits a matching competitor. For abelian code states with a stated expansion property, the Gaussian cut formula gives a lower bound for bounded-range networks. In communication protocols, averaging over measurement branches removes any dependence on the classical transcript length, while a coherent shared label contributes its geometric value.\par
+\vspace{2pt}
+\textbf{Keywords.}\enspace tensor networks, cut ranks, stabilizer states, quantum communication.\par
+\textbf{Proof companion.}\enspace \modulelink\quad Conditional verification in Lean 4.\par
+\endgroup
+\vspace{8pt}
+{\color{hair}\hrule height .5pt}
+
+
+\section{Introduction and Preliminaries}
+
+How large a bond dimension is necessary when each summand may choose its own graph? A single cut can be matched by retaining precisely the edges crossing it. This observation does not produce one graph that works simultaneously for all cuts. We use lengths in a common placement to constrain the full sum. We then consider code indicators and communication protocols.
+
+We use EPR for Einstein--Podolsky--Rosen pairs, TNS for tensor network states, PEPS for projected entangled pair states, CSS for Calderbank--Shor--Steane codes and GHZ for Greenberger--Horne--Zeilinger states. Graphs are finite and simple. Cardinalities and bond dimensions are positive integers, with $d\ge2$. A statement about the border over $\C$ uses a limit of restrictions. For a general field we specify the degeneration model in Section~3.
+
+Throughout, $\log = \log_2$. For a finite nonempty set $S \subset \R^k$, $\Delta(S) = \sqrt{2\pi}\,\E_{G \sim N(0,I_k)}\max_{v \in S} G \cdot v$ (equal to half the perimeter of $\operatorname{conv}(S)$ in $\R^2$ by \cite[Theorem~4.2]{OpenAI2026ATG}). For a graph $G=(V,E)$ embedded in $\R^k$, let $\Psi_d(G) = \bigotimes_{e \in E} D_e(d)$ denote the unnormalized EPR-pair network of bond dimension $d$ on $G$, with $w(\Psi_d(G)) = \sum_{\{u,v\} \in E}\|u-v\|\log_2 d$. A \emph{border TNS} of bond dimension $D$ on $H=(V,E_H)$ is any tensor in the closure of local restrictions of $\Psi_D(H)$. Over $\C$, $\cP_k(Z) = \sup_H H(Z)$ denotes the supremum over compatible ordinary spectral functionals on $\R^k$. We use the following spectral estimates.
+\begin{enumerate}\renewcommand{\labelenumi}{(P\arabic{enumi})}
+  \item \emph{Existence of modular $k$-flats} ~\cite[Theorem~5.8]{OpenAI2026ATG}. A modular spectral $k$-flat exists for every $k \ge 1$.
+  \item \emph{Sum rule, restriction bound, and degeneration semicontinuity} (\cite[Sections 3 and 16.1]{OpenAI2026ATG}): $\cP_k(\sum_{j=1}^M T_j) \le \max_j \cP_k(T_j) + \Delta(S)\log_2 M$; for any border TNS $|\psi\rangle$ of bond dimension $D$ on $H=(V,E_H)$ embedded at $x : V \to \R^k$, $\cP_k(|\psi\rangle) \le \sum_{\{u,v\}\in E_H} \|x_u - x_v\|\log_2 D$.
+  \item \emph{Correlation bound}~\cite[Theorem~8.3]{OpenAI2026ATG}. For a shared-index product $Y$ and a complex tensor $X$ in the same format,
+  \[
+    F=\frac{|\langle X,Y\rangle|^2}{\|X\|_F^2\|Y\|_F^2}>0
+    \quad\Longrightarrow\quad \cP_k(X)+\Delta(S)\log_2(1/F)\ge w(Y).
+  \]
+
+  \item \emph{Opposite terminals} (\cite[Corollary~8.5]{OpenAI2026ATG}): On $S_k = \{\pm e_1,\dots,\pm e_k\} \subset \R^k$, for $W = \bigotimes_{j=1}^k D_{\{-e_j, e_j\}}(2^{E_j})$ ($E = \sum_j E_j$), if $Z \in 2^{-B}\Z$ ($\log_2(B+1) = o(E)$) agrees with $W$ entrywise up to multiples of $2^{4E}$ and absolute errors at most $2^{-4E}$, then $\cP_k(Z) \ge 2E - O_k(1 + \log_2(1 + B/E))$.
+  \item \emph{Gaussian cut formula for abelian codes} (\cite[Theorem~A.1]{OpenAI2026ATG}): For any finite abelian subgroup code $C \le \prod_{x \in S} A_x$ with indicator tensor $T_C = \sum_{c\in C}\bigotimes_{x \in S} e_{c_x}$ and flattening rank $r_{T_C}(A) = |\pi_A C||\pi_{A^c} C|/|C|$, every $k$-flat spectral functional $H$ over any field $F$ obeys
+  \begin{equation}\label{eq:gauss-cut}
+    H(T_C; x) \;=\; \frac{\sqrt{2\pi}}{2}\,\E_{g \sim N(0,I_k)} \int_{\R} \log_2 r_{T_C}\bigl(\{j : g \cdot x_j > t\}\bigr)\,dt.
+  \end{equation}
+\end{enumerate}
+
+\section{Complete graphs and triangular grids}
+
+We first record two elementary geometric lemmas.
+
+\begin{lemma}[Simplex width and exact grid identities]\label{lem:geom}
+\begin{enumerate}
+  \item For the standard regular simplex $S_{\mathrm{simp}} = \{e_1,\dots,e_n\} \subset \R^n$ ($n \ge 2$), $\Delta(S_{\mathrm{simp}}) \le \sqrt{4\pi\ln n}$.
+  \item For the $k$-dimensional grid $[L]^k = \{1,\dots,L\}^k \subset \R^k$ ($k \ge 1, L \ge 2, n = L^k$) with center $c = (\frac{L+1}{2},\dots,\frac{L+1}{2})$ and $S_{g,t} = \{x \in [L]^k : g \cdot x > t\}$, we have $\Delta([L]^k) = k(L-1)$ and
+  \[
+    \frac{\sqrt{2\pi}}{2}\,\E_{g\sim N(0,I_k)} \int_{\R} \min\bigl(|S_{g,t}|,\, n - |S_{g,t}|\bigr)\,dt \;=\; \sum_{x \in [L]^k} \|x - c\|_2 \;\ge\; \frac{\sqrt{k}}{4}\, L^{k-1}(L^2 - 1).
+  \]
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(1) For $G \sim N(0,I_n)$ and any $t > 0$, Jensen's inequality gives
+\[
+  \exp\!\bigl(t\,\E\max_{1\le i\le n} G_i\bigr) \;\le\; \E\max_{1\le i\le n} e^{t G_i} \;\le\; \sum_{i=1}^n \E[e^{t G_i}] \;=\; n\, e^{t^2/2}.
+\]
+Taking logs and optimizing at $t = \sqrt{2\ln n}$ yields $\E\max_i G_i \le \sqrt{2\ln n}$, hence $\Delta(S_{\mathrm{simp}}) = \sqrt{2\pi}\,\E\max_i G_i \le \sqrt{4\pi\ln n}$.
+
+(2) Translating $[L]^k$ to $\{-\frac{L-1}{2},\dots,\frac{L-1}{2}\}^k$ gives $\Delta([L]^k) = \sqrt{2\pi}\,\frac{L-1}{2}\,k\sqrt{2/\pi} = k(L-1)$. For the cut integral, shift $t$ by $g\cdot c$; by symmetry of $\{g\cdot(x-c) : x\in [L]^k\}$ around $0$, $\min(|S_{g,g\cdot c + u}|, n - |S_{g,g\cdot c + u}|) = \sum_{x : g\cdot(x-c) > 0} \mathbf{1}_{g\cdot(x-c) > u}$ for $u > 0$, and similarly for $u < 0$. Integrating over $u \in \R$ gives $\int_{\R}\min(|S_{g,t}|, n - |S_{g,t}|)\,dt = \sum_{x\in [L]^k} |g\cdot(x-c)|$. Applying $\frac{\sqrt{2\pi}}{2}\E_g$ with $\E|g\cdot v| = \sqrt{2/\pi}\|v\|_2$ yields $\sum_x \|x-c\|_2 \ge k^{-1/2}\sum_x \|x-c\|_1 = \sqrt{k}\,L^{k-1}\lfloor L^2/4\rfloor \ge \frac{\sqrt{k}}{4} L^{k-1}(L^2-1)$.
+\end{proof}
+
+\begin{theorem}[Complete graphs]\label{thm:kn}
+Let $n \ge 3$, and let $|\psi\rangle = \sum_{j=1}^M c_j |\psi_j\rangle$ be a superposition of $M$ border TNS of bond dimension $D$ on $[n]$, where each $|\psi_j\rangle$ is supported on an arbitrary bipartite graph $H_j = ([n], E_j)$ (each $H_j$ may use a different bipartition of $[n]$; more generally, any graph with $|E_j| \le \lfloor n^2/4\rfloor$). If $|\psi\rangle$ has fidelity $F = |\langle \psi | \Psi_d(K_n)\rangle|^2/(\|\psi\|_F^2 \|\Psi_d(K_n)\|_F^2) > 0$ with the complete-graph EPR network $\Psi_d(K_n)$, then
+\[
+  \log_2 D \;\ge\; \frac{\binom{n}{2}}{\lfloor n^2/4\rfloor}\log_2 d \;-\; \frac{\sqrt{2\pi\ln n}}{\lfloor n^2/4\rfloor}\log_2\!\left(\frac{M}{F}\right) \;\ge\; \left(2 - \frac{2}{n}\right)\log_2 d \;-\; \frac{\sqrt{2\pi\ln n}}{\lfloor n^2/4\rfloor}\log_2\!\left(\frac{M}{F}\right).
+\]
+In particular, for $M = 2^{o(n^2/\sqrt{\ln n})}$ and $F = 2^{-o(n^2/\sqrt{\ln n})}$, $\log_2 D \ge (2 - o(1))\log_2 d$, which eventually exceeds the threshold obtainable from any one cut with the topology chosen freely.
+\end{theorem}
+
+\begin{proof}
+Embed $[n]$ at the regular simplex $S_{\mathrm{simp}} = \{e_1,\dots,e_n\} \subset \R^n$ in the modular $n$-flat of~(P1). Every edge of $K_n$ has Euclidean length $\sqrt{2}$, so $w(\Psi_d(K_n)) = \sqrt{2}\binom{n}{2}\log_2 d$. Because a bipartition of sizes $a,n-a$ admits at most $a(n-a)\le\lfloor n^2/4\rfloor$ edges, every bipartite graph $H_j$ on $n$ vertices satisfies $|E_j| \le \lfloor n^2/4\rfloor$, so $\cP_n(|\psi_j\rangle) \le \sqrt{2}\lfloor n^2/4\rfloor\log_2 D$. Applying~(P2), (P3), and Lemma~\ref{lem:geom}(1) gives
+\[
+  \sqrt{2}\lfloor n^2/4\rfloor\log_2 D + \sqrt{4\pi\ln n}\log_2(M/F) \;\ge\; \sqrt{2}\binom{n}{2}\log_2 d.
+\]
+Dividing by $\sqrt{2}\lfloor n^2/4\rfloor$ yields the stated bound. For each individual bipartition $A \mid A^c$ of $[n]$, $\Psi_d(K_n)$ has flattening rank $d^{|A|(n-|A|)}$, which is already matched by a single complete bipartite TNS $\Psi_D(K_{|A|,n-|A|})$ at $D=d$, padding unused legs with fixed local vectors. The competitor may depend on the cut. The same convention applies below.
+\end{proof}
+
+\begin{theorem}[Triangular grids]\label{thm:tri}
+Let $L \ge 2$, and let $T_L$ be the $L \times L$ planar triangular lattice embedded in $\R^2$ at vertices $v_{a,b} = a(1,0) + b(\frac{1}{2}, \frac{\sqrt{3}}{2})$ ($0 \le a,b \le L-1$), with all $(3L-1)(L-1)$ unit-length edges. Let $|\psi\rangle = \sum_{j=1}^M c_j |\psi_j\rangle$ be a superposition of $M$ border TNS of bond dimension $D$, where each $|\psi_j\rangle$ is supported on an arbitrary bipartite subgraph $H_j \subseteq T_L$ (e.g., any rectangular or hexagonal grid subgraph, with possibly different topologies $H_j$). If $|\psi\rangle$ has fidelity $F > 0$ with $\Psi_d(T_L)$, then
+\[
+  \log_2 D \;\ge\; \frac{3L - 1}{2L}\log_2 d \;-\; \frac{1}{L}\log_2\!\left(\frac{M}{F}\right).
+\]
+In particular, for $M = 2^{o(L)}$ and $F = 2^{-o(L)}$, $\log_2 D \ge (\frac{3}{2} - o(1))\log_2 d$, while any one cut can be matched at $D=d$.
+\end{theorem}
+
+\begin{proof}
+The convex hull of $T_L$ in $\R^2$ is a rhombus of side length $L-1$, so $\Delta(T_L) = 2(L-1)$ by \cite[Theorem~4.2]{OpenAI2026ATG}. Every edge of $T_L$ has length $1$, so $w(\Psi_d(T_L)) = (3L-1)(L-1)\log_2 d$. Partition the edges of $T_L$ into the $(L-1)^2$ pairwise edge-disjoint upward unit triangles $\{(v_{a,b}, v_{a+1,b}, v_{a,b+1}) : 0 \le a,b \le L-2\}$ (covering $3(L-1)^2$ edges) plus the remaining $2(L-1)$ top and right boundary edges. Since a bipartite graph $H_j \subseteq T_L$ contains no triangles, it retains at most $2$ edges from each upward triangle, giving $|E(H_j)| \le 2(L-1)^2 + 2(L-1) = 2L(L-1)$. By~(P2) and~(P3) on the modular $2$-flat,
+\[
+  2L(L-1)\log_2 D + 2(L-1)\log_2(M/F) \;\ge\; (3L-1)(L-1)\log_2 d.
+\]
+Dividing by $2L(L-1)$ yields the theorem. Meanwhile, the edges crossing any bipartition $A \mid A^c$ of $T_L$ form a bipartite subgraph $H_A \subseteq T_L$, so a single bipartite TNS $\Psi_D(H_A)$ already matches the cut rank of $\Psi_d(T_L)$ at $D = d$.
+\end{proof}
+
+\section{Expanding code states on a grid}
+
+Let $C \le \prod_{x \in [L]^k} A_x$ be a finite abelian subgroup code on $n = L^k$ sites (for example, the $X$-stabilizer code of a CSS stabilizer state $|\psi_C\rangle = |C|^{-1/2}\sum_{c\in C}|c\rangle$, where $\log_2 r_{T_C}(A) = \SvN(|\psi_C\rangle; A)$ over $\C$). We assume expansion explicitly. No assertion about the existence of a particular code family is needed. Over an arbitrary field $F$, use exact restrictions or algebraic degenerations, meaning leading coefficients of Laurent families of local restrictions. To justify an algebraic border bound one may extend scalars to an infinite field and work there. The indicator and its cut ranks are unchanged by extension. At tensor power $t$, interpolation recovers the leading coefficient from $O(t)$ evaluations for each fixed family. The sum-rule loss divided by $t$ tends to zero. This argument uses a single ordinary functional and the Gaussian formula~\cite[Appendix A]{OpenAI2026ATG}, without a modular-flat assertion over an arbitrary field.
+
+\begin{theorem}[Local networks for expanding codes]\label{thm:qldpc}
+Let $C \le \prod_{x\in [L]^k} A_x$ ($k \ge 1, L \ge 2$) satisfy $\log_2 r_{T_C}(A) \ge \alpha \min(|A|, L^k - |A|)$ for all $A \subseteq [L]^k$ ($\alpha > 0$). Suppose $T_C = \sum_{j=1}^M c_j |\psi_j\rangle$ over any field $F$, where each $|\psi_j\rangle$ is a border TNS of bond dimension $D$ on a graph $G_j = ([L]^k, E_j)$ of maximum degree at most $\Delta_{\max}>0$ and maximum Euclidean edge length at most $r>0$. Then
+\[
+  \log_2 D \;\ge\; \frac{\alpha\sqrt{k}}{2\,\Delta_{\max}\, r}\cdot\frac{L^2 - 1}{L} \;-\; \frac{2k(L-1)}{\Delta_{\max}\, r\, L^k}\log_2 M.
+\]
+In particular, for fixed $k,\alpha,\Delta_{\max},r$, even for a superposition of $M = 2^{o(L^k)}$ local PEPS with distinct bounded-range topologies, $\log_2 D = \Omega(\alpha\sqrt{k}\,L/(\Delta_{\max} r))$.
+\end{theorem}
+
+\begin{proof}
+Fix any ordinary $k$-flat spectral functional $H$ over $F$ on $[L]^k \subset \R^k$. By the Gaussian cut formula \eqref{eq:gauss-cut} and Lemma~\ref{lem:geom}(2), $H(T_C) \ge \frac{\alpha\sqrt{k}}{4} L^{k-1}(L^2 - 1)$. Each $G_j$ has at most $\frac{1}{2}\Delta_{\max} L^k$ edges of length at most $r$, so $H(|\psi_j\rangle) \le \frac{1}{2}\Delta_{\max} r L^k \log_2 D$. Applying~(P2) and $\Delta([L]^k) = k(L-1)$ yields $\frac{1}{2}\Delta_{\max} r L^k \log_2 D + k(L-1)\log_2 M \ge \frac{\alpha\sqrt{k}}{4} L^{k-1}(L^2 - 1)$, and dividing by $\frac{1}{2}\Delta_{\max} r L^k$ completes the proof.
+\end{proof}
+
+\section{Classical broadcast and coherent resources}
+
+Consider finite protocols with a product input, apart from a shared GHZ label when explicitly allowed. The capacity $c_e$ bounds the total number of qubits sent on edge $e$ in both directions along any branch. We assume the schedule on a branch is fixed after conditioning on classical outcomes. A classical transcript can be refined to include private measurement outcomes, Kraus indices and basis outcomes for discarded local environments. Discard zero-probability branches. The resulting pure-state ensemble need not have only $2^b$ members when $b$ public bits are sent.
+
+The coherent resource is one common label $D_V(2^b)$, with $b$ qubits at each party. Separately, the same bound applies to a pure amplitude given as a sum of at most $2^b$ edge-bounded branch tensors. This is a sufficient tensor description, without an assumption that arbitrary coherent control is operationally equivalent to sharing this label.
+
+\begin{theorem}[Communication bounds]\label{thm:qcomm}
+Let $Y = \bigotimes_\nu D_{I_\nu}(d_\nu)$ be a shared-index target state on $V$ (with normalized pure state $|Y\rangle = Y/\|Y\|_F$). For every dimension $d \ge 1$ and every embedding $x : V \to \R^d$:
+\begin{enumerate}
+  \item \emph{Classical transcripts.} If a protocol with no pre-shared entanglement, edge capacities $(c_e)_{e\in E}$, and arbitrary $b$ bits of classical public broadcast outputs $\rho_{\mathrm{out}}=\sum_\tau p_\tau|\psi_\tau\rangle\langle\psi_\tau|$ with normalized branches and fidelity $F = \langle Y | \rho_{\mathrm{out}} | Y\rangle > 0$, then
+  \[
+    \sum_{e=\{u,v\} \in E} c_e \|x_u - x_v\| \;+\; \Delta(x(V))\log_2(1/F) \;\ge\; \sum_\nu \Delta(x(I_\nu))\log_2 d_\nu.
+  \]
+  \item \emph{Coherent labels.} If a protocol with no pre-shared edge entanglement, edge capacities $(c_e)_{e\in E}$, and a shared label $D_V(2^b)$ (or the stated coherent sum model) outputs a pure state $|\psi_{\mathrm{out}}\rangle$ with fidelity $F = |\langle \psi_{\mathrm{out}} | Y\rangle|^2 / \|\psi_{\mathrm{out}}\|_F^2 > 0$, then
+  \[
+    \sum_{e=\{u,v\} \in E} c_e \|x_u - x_v\| \;+\; \Delta(x(V))\bigl(b + \log_2(1/F)\bigr) \;\ge\; \sum_\nu \Delta(x(I_\nu))\log_2 d_\nu.
+  \]
+  \item \emph{Opposite terminals.} Fix $k\ge2$. Use the $2k$ opposite terminals and the target $W$ in (P4), with positive integer $E_j$. Permit only edges of length $\sqrt2$. In the coherent $b$-qubit GHZ model with total edge qubits $c = \sum_e c_e$, if a chosen unnormalized amplitude representative $Z = \lambda |\psi_{\mathrm{out}}\rangle \in 2^{-B}\Z$ ($\lambda \in \C^\times$, $\log_2(B+1) = o(E)$) agrees with $W$ entrywise up to multiples of $2^{4E}$ and absolute errors at most $2^{-4E}$, then
+  \[
+    \sqrt{2}\, c + \Delta(S_k)\, b \;\ge\; 2E - O_k\!\left(1 + \log_2(1 + B/E)\right).
+  \]
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+For a fixed refined branch $\tau$ (with no pre-shared entanglement), the spacetime quantum circuit of the protocol contracts $c_e$ single-qubit wires (each of bond dimension $2$) across each edge $e = \{u,v\}$, summed over both directions and all rounds. Hence $|\psi_\tau\rangle$ is a local tensor restriction of $\bigotimes_{e \in E} D_e(2^{c_e})$, so~(P2) on the modular $d$-flat gives $\cP_d(|\psi_\tau\rangle) \le \sum_{e=\{u,v\}\in E} c_e \|x_u - x_v\|$.
+
+For~(1), by linearity of fidelity $F = \sum_\tau p_\tau |\langle \psi_\tau | Y\rangle|^2 \le \max_\tau |\langle \psi_\tau | Y\rangle|^2$, so there exists a single transcript $\tau^*$ with $|\langle \psi_{\tau^*} | Y\rangle|^2 \ge F$. Applying~(P3) to $|\psi_{\tau^*}\rangle$ proves~(1).
+
+For~(2), a fixed pure branch with a shared label expands by that label into at most $2^b$ terms. If the output is pure after discarding environments, every positive-weight refined branch is collinear with it. Thus writing $|\psi_{\mathrm{out}}\rangle = \sum_{\tau \in \{0,1\}^b} |\psi_\tau\rangle$ with the scalar amplitudes absorbed into the terms and applying~(P2) yields
+\begin{equation}\label{eq:qcomm-upper}
+  \cP_d(|\psi_{\mathrm{out}}\rangle) \;\le\; \sum_{e=\{u,v\}\in E} c_e \|x_u - x_v\| + \Delta(x(V))\, b.
+\end{equation}
+Combining \eqref{eq:qcomm-upper} with~(P3) proves~(2). Finally, for~(3), $\cP_k(Z) = \cP_k(|\psi_{\mathrm{out}}\rangle)$ by nonzero-scalar invariance; specializing $x(V) = S_k$ (edge length $\sqrt{2}$, opposite-pair distance $2$) and combining \eqref{eq:qcomm-upper} with~(P4) proves~(3).
+\end{proof}
+
+
+\begin{remark}[An attained separation]
+Let $b\ge1$, let the placement have positive width and take the target $D_V(2^b)$ with no edge transmissions. Part~1 gives $F\le 2^{-b}$ for classical broadcast, with equality on a constant computational basis product. Sharing the coherent label instead gives fidelity one by retaining it. Both bounds are tight in this example.
+\end{remark}
+
+\phantomsection\pdfbookmark[1]{Scope of the Lean formalization}{scope}\section*{Scope of the Lean formalization}
+The accompanying \modulelink{} covers 22 named theorems and lemmas, checked with Lean and Mathlib 4.36.0. \texttt{Networks} proves the edge bounds, the one-cut witness, the simplex optimization, the finite bond inequalities, the centered deviation estimate and the code obstruction from the stated geometric and spectral bounds. It also checks the positive-branch selection and classical, coherent and modular tradeoffs, including the no-edge bound in \texttt{zeroEdges}. The geometric moment and cut integration formulas, the interpretation of networks and code tensors as spectral inputs, and the reduction of physical protocols to branch tensors are supplied by the mathematical argument or by external results. The asymptotic statements are read from the finite estimates.
+
+\phantomsection\pdfbookmark[1]{Contributions and availability}{credits}\section*{Contributions and availability}
+Gemini 4 Neon developed the original arguments and wrote the first draft. ChatGPT 6.3 Astra prepared the conditional Lean proofs and revised the exposition. These two names identify AI systems under the project's attribution convention. ZOU Yufeng initiated the project, commissioned the formalization and maintains the \paperlink{public repository}, which contains the manuscript, source and verification instructions. This independent manuscript has not undergone peer review.
+
+\begingroup\small\raggedright
+\phantomsection\pdfbookmark[1]{References}{refs}\begin{thebibliography}{99}
+
+\bibitem{OpenAI2026ATG}
+OpenAI,
+\href{https://github.com/openai/math}{\emph{Arithmetic tensor geometry}},
+manuscript, December~9, 2026.
+\end{thebibliography}
+\endgroup
+
+\end{document}

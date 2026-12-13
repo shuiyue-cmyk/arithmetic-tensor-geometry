@@ -4,7 +4,7 @@
 
 [Collection](../../README.md) · [Read the paper](catalytic_approximate_slocc.pdf) · [LaTeX source](catalytic_approximate_slocc.tex) · [Lean proofs](../../lean/Catalysis.lean)
 
-**Conditional Lean 4 formalization · Paper 03 of 4.**
+**Conditional Lean 4 formalization · Paper 03.**
 
 SLOCC means stochastic local operations and classical communication. For nonzero tensors with exact, uncorrelated catalyst return, the checked product-output inequality is
 
